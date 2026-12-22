@@ -1,12 +1,12 @@
 # LeDoK – Bedienungsanleitung
 
-Stand: 21. Oktober 2026 · Version 1.1.5 Beta
+Stand: 22. Dezember 2026 · Version 1.2.0 Beta
 
 ## 1 · Was LeDoK ist
 
 LeDoK (Lernentwicklungsdokumentation Grundschule) hilft dir, Lernstände deiner Kinder entlang des LehrplanPLUS Bayern auf einer Skala von 1 bis 9 festzuhalten. Aus deinen Einträgen entstehen Übersichten, Berichte, Lernentwicklungsgespräche (LEG) und Notenvorschläge.
 
-Diese Anleitung beschreibt die Version **1.1.5 Beta** vom 21.10.2026. Sie richtet sich an Klassenlehrkräfte, Fachlehrkräfte und den LeDoK-Admin deiner Schule.
+Diese Anleitung beschreibt die Version **1.2.0 Beta** vom 22.12.2026. Sie richtet sich an Klassenlehrkräfte, Fachlehrkräfte und den LeDoK-Admin deiner Schule.
 
 **Beta.** Neben der Versionsnummer unten rechts steht „Beta“. Das heißt: LeDoK wird gerade im Kollegium erprobt. Wenn etwas nicht klappt, hilft dir „Problem melden“ (Kapitel 9).
 
@@ -843,7 +843,7 @@ Alle Lehrkräfte sehen den Status unter Daten & Sicherheit, und die Änderung st
 
 ### Versionsanzeige
 
-Unten rechts steht immer „Version 1.1.5 Beta“ (bzw. die aktuelle Nummer). Hat LeDoK ein neueres Update gefunden, steht dort „Update x.y.z verfügbar“. Ein Klick darauf öffnet den Versionsdialog; in der Desktop-App erreichst du ihn auch über das Menü **Hilfe → Über LeDoK / Update …** (auf dem Mac: **LeDoK → Über LeDoK / Update …**).
+Unten rechts steht immer „Version 1.2.0 Beta“ (bzw. die aktuelle Nummer). Hat LeDoK ein neueres Update gefunden, steht dort „Update x.y.z verfügbar“. Ein Klick darauf öffnet den Versionsdialog; in der Desktop-App erreichst du ihn auch über das Menü **Hilfe → Über LeDoK / Update …** (auf dem Mac: **LeDoK → Über LeDoK / Update …**).
 
 ![Der Versionsdialog](bilder/versionsdialog.jpg){width="15.0cm"}
 
