@@ -322,6 +322,24 @@ Der **Sammelexport** erzeugt Druckseiten für alle Kinder auf einmal. Vor jedem 
 
 ![Druckvorschau der Einladungen](bilder/druckvorschau-der-einladungen.jpg){width="15.0cm"}
 
+**LEG-Phase (Assistent).** Mit **Assistent öffnen** über dem LEG-Planer führt dich LeDoK in neun Schritten durch die Zeit der Lernentwicklungsgespräche. Wie beim Schuljahresbeginn setzt du die Haken selbst; LeDoK merkt sie sich je Halbjahr. Oben wählst du wie im Sammelexport die Jahrgangsstufe.
+
+![Der Assistent „LEG-Phase“](bilder/legphase.png){width="15.0cm"}
+
+1.  **Datenlage prüfen:** LeDoK nennt alle Kinder mit roter Datenlage und die betroffenen Fächer. Ein Klick auf ein Kind öffnet seine Seite. Rot heißt: im Halbjahr weniger als zwei Themen oder seit sechs Wochen keine Beobachtung.
+2.  **Arbeits- und Sozialverhalten einschätzen:** Kinder mit weniger als zwei Merkmalen im Halbjahr; **Zur Fokuswoche** öffnet die passende Erfassung.
+3.  **Rückmeldungen der Fachlehrkräfte einlesen:** mit dem Datum der letzten Rückmeldung je Fachlehrkraft.
+4.  **Gesprächstermine vergeben** im LEG-Planer.
+5.  **Einladungen drucken** und die Terminliste.
+6.  **LEG-Bögen prüfen und drucken.**
+7.  **Gespräche führen und abhaken** („geführt“ im LEG-Planer).
+8.  **Vereinbarungen festhalten** im Förderplan des Kindes.
+9.  **Sicherungskopie anlegen.**
+
+Ab sieben Wochen vor den Frühjahrsferien zeigt **Heute** im 1. Halbjahr die Karte **LEG-Phase** mit den verbleibenden Schultagen, den vergebenen Terminen und geführten Gesprächen. Sie führt ebenfalls zum Assistenten und lässt sich unter Einstellungen → Ansicht ausblenden.
+
+![Die Karte „LEG-Phase“ auf Heute](bilder/legphase-heute.png){width="8.0cm"}
+
 ### 5.7 Listen
 
 Im Reiter **Listen** behältst du alles im Blick, was du für die ganze Klasse einsammelst oder zählst. Oben rechts wechselst du zwischen **Sammellisten**, **Klassenkasse**, **Fehltage**, **Dienste**, **Auslosen** und **Klassenrat**.

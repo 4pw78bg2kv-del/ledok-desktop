@@ -123,6 +123,33 @@ test("Hilfe ist vollständig und öffnet beim passenden Kapitel", async ({ page 
   expect(text).not.toContain("vier Modi");
 });
 
+test("LEG-Phase: Assistent und Karte auf Heute", async ({ page }) => {
+  await neueKlasse(page);
+  // Zeitfenster: sieben Wochen vor den Frühjahrsferien, nur im 1. Halbjahr
+  const fenster = await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27"; S.meta.halbjahr = 1;
+    const r = [legPhaseEnde(), legPhaseAktiv("2027-01-15"), legPhaseAktiv("2026-11-02"), legPhaseAktiv("2027-02-08")];
+    S.meta.halbjahr = 2; r.push(legPhaseAktiv("2027-01-15")); S.meta.halbjahr = 1;
+    return r;
+  });
+  expect(fenster).toEqual(["2027-02-08", true, false, false, false]);
+  await page.click('nav.tabs [data-v="export"]');
+  await page.click('[data-act="tab"][data-v="legphase"]');
+  await expect(page.locator("h2", { hasText: "LEG-Phase" })).toBeVisible();
+  await expect(page.locator(".sjstep")).toHaveCount(9);
+  await expect(page.locator(".sjstep").first()).toContainText("Datenlage");
+  await page.locator('[data-chg="legCheck"][data-v="datenlage"]').check();
+  await expect(page.locator("h2 + .muted")).toContainText("1 von 9");
+  expect(await page.evaluate(() => S.meta.legCheck["2026/27-1"].datenlage)).toBe(true);
+  // „Zur Fokuswoche“ springt in die Erfassung
+  await page.click('[data-act="legModus"][data-v="asv"]');
+  expect(await page.evaluate(() => [UI.tab, UI.mode])).toEqual(["erfassen", "asv"]);
+  // Karte auf Heute lässt sich zeichnen
+  const karte = await page.evaluate(() => legPhaseCard("2027-01-15"));
+  expect(karte).toContain("LEG-Phase");
+  expect(karte).toContain("Assistent öffnen");
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
