@@ -10,6 +10,9 @@ Neue Einträge kommen zuerst unter **Unveröffentlicht** und wandern beim Releas
 ## Unveröffentlicht
 
 **Neu**
+- **Notenbuch:** Unter **Erfassen → Notenbuch** führst du ab Jahrgangsstufe 2 schriftliche und mündliche Noten je Fach. LeDoK rechnet die Durchschnitte und einen Gesamtwert aus, voreingestellt zählen schriftliche Noten doppelt (je Fach änderbar). Die Zeugnisnote schlägt LeDoK vor, festlegen kannst du sie selbst.
+- **Probennoten:** In der Auswertung einer Probe legst du den Notenschlüssel fest, siehst den Notenspiegel und übernimmst die Noten mit einem Klick ins Notenbuch.
+- **Übertritt Jgst. 4:** Das Notenbuch zeigt für Kinder der 4. Klasse den Schnitt aus Deutsch, Mathematik und HSU und ob er für Gymnasium (bis 2,33) oder Realschule (bis 2,66) reicht. Die Übersicht lässt sich drucken.
 - **Papierkorb:** Gelöschte Kinder, Notizen und Proben holst du unter **Einstellungen → Daten & Sicherheit → Papierkorb** 30 Tage lang zurück, ein Kind samt Bewertungen, Notizen, Texten, Förderplan und Fehltagen. Danach löscht LeDoK sie endgültig.
 - **Klassenliste einlesen:** Unter **Einstellungen → Klasse** und im Schuljahres-Assistenten übernimmst du die ganze Klasse aus einer Liste der Schulverwaltung: aus Excel kopieren und einfügen oder eine CSV-Datei wählen. LeDoK erkennt die Spalten, zeigt eine Vorschau und überspringt Kinder, die es schon gibt. Nachnamen und Geburtsdaten übernimmt es nur auf Wunsch.
 - **Auskunft für Eltern:** Unter **Kind → Übergabe** druckt **Auskunft drucken** alle zu einem Kind gespeicherten Daten auf einer Seite, zum Beispiel wenn Eltern nach Art. 15 DSGVO fragen.

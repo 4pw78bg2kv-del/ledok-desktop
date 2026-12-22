@@ -356,6 +356,64 @@ test("Papierkorb: Kind, Notiz und Probe zurückholen, nach 30 Tagen weg", async 
   expect(r).toEqual(["neu"]);
 });
 
+test("Notenbuch: Noten eintragen, Gewichtung, Probennoten und Übertritt", async ({ page }) => {
+  await neueKlasse(page);
+  const ids = await page.evaluate(() => { const K = S.kinder.filter((k) => !k.faecherNur.length).slice(0, 3); K.forEach((k) => { k.jgst = 4; k.klasse = ""; }); save(); return K.map((k) => k.id); });
+  const [a, b, c] = ids;
+  await page.click('nav.tabs [data-v="erfassen"]');
+  await page.click('[data-act="mode"][data-v="noten"]');
+  await page.click('[data-act="nFach"][data-v="Deutsch"]');
+  // schriftliche Note mit falscher Eingabe
+  await page.click('[data-act="nNeu"][data-v="s"]');
+  await page.fill("#nT", "Probe Wortarten");
+  await page.fill(`.nW[data-k="${a}"]`, "2");
+  await page.fill(`.nW[data-k="${b}"]`, "3");
+  await page.fill(`.nW[data-k="${c}"]`, "7");
+  await page.click('[data-act="nSpeichern"]');
+  await expect(page.locator("#dlgMsg")).toContainText("1 bis 6");
+  await page.keyboard.press("Escape");
+  await page.fill(`.nW[data-k="${c}"]`, "3");
+  await page.click('[data-act="nSpeichern"]');
+  // mündliche Note
+  await page.click('[data-act="nNeu"][data-v="m"]');
+  await page.fill(`.nW[data-k="${a}"]`, "1");
+  await page.click('[data-act="nSpeichern"]');
+  await expect(page.locator("#notenbuch table")).toContainText("Probe Wortarten");
+  expect(await page.evaluate((k) => +notenSchnitt(k, "Deutsch").ges.toFixed(3), a)).toBe(1.667);
+  // Gewichtung 1 : 1 → genau 1,5, Grenzfall
+  await page.fill('[data-chg="nGewicht"][data-f="Deutsch"]', "1");
+  await page.locator('[data-chg="nGewicht"][data-f="Deutsch"]').dispatchEvent("change");
+  expect(await page.evaluate((k) => notenVorschlag(k, "Deutsch"), a)).toMatchObject({ note: 2, grenz: true });
+  await page.fill(`.nFest[data-k="${a}"]`, "1");
+  await page.locator(`.nFest[data-k="${a}"]`).dispatchEvent("change");
+  expect(await page.evaluate((k) => S.noten.fest[k].Deutsch, a)).toBe(1);
+  // Probennoten über den Notenschlüssel
+  const pid = await page.evaluate(([a, b, c]) => {
+    const r = S.raster.find((x) => x.fach === "Mathematik");
+    const p = { id: "ptest", name: "Probe Zahlenraum", datum: today(), fach: "Mathematik", jg: "alle", art: "prozent", items: [{ c: r.id }], werte: { [a]: { [r.id]: 100 }, [b]: { [r.id]: 85 }, [c]: { [r.id]: 50 } }, fehlt: {} };
+    S.proben.push(p); UI.mode = "lzk"; UI.pAnsicht = "auswertung"; UI.pSel = p.id; render(); return p.id;
+  }, ids);
+  await expect(page.locator("#probeNoten")).toContainText("Notenspiegel");
+  await page.click(`[data-act="pNoten"][data-v="${pid}"]`);
+  await page.click(`[data-act="pNoten"][data-v="${pid}"]`);
+  const m = await page.evaluate(() => S.noten.reihen.filter((r) => r.p === "ptest").map((r) => r.w));
+  expect(m).toEqual([{ [a]: 1, [b]: 2, [c]: 4 }]);
+  // Übertritt: Deutsch a=1 (fest), b=3, c=3 · Mathe 1/2/4 · HSU je 2
+  await page.evaluate((ids) => { S.noten.reihen.push({ id: "nhsu", fach: "HSU", art: "s", d: today(), t: "HSU", p: "", w: Object.fromEntries(ids.map((k) => [k, 2])) }); }, ids);
+  await page.click('[data-act="nZeig"]');
+  await page.click('[data-act="nAnsicht"][data-v="uebertritt"]');
+  const zeilen = page.locator("#notenbuch tr");
+  await expect(zeilen.filter({ hasText: "1,33" })).toContainText("Gymnasium");
+  await expect(zeilen.filter({ hasText: "2,33" })).toContainText("Gymnasium");
+  await expect(zeilen.filter({ hasText: c })).toContainText("3,00");
+  await expect(zeilen.filter({ hasText: c })).toContainText("Mittelschule");
+  // Kind löschen nimmt seine Noten mit, Bereinigung verwirft Unsinn
+  const rest = await page.evaluate((k) => { kindLoeschen(k); return S.noten.reihen.some((r) => r.w[k] != null); }, c);
+  expect(rest).toBe(false);
+  const ber = await page.evaluate(() => notenBereinigen({ reihen: [{ id: "x1", fach: "Deutsch", art: "m", d: "2026-10-01", t: "ok", w: { S01: "2,5", S02: 9, "<b>": 1 } }, { id: "<x>", fach: "D", w: {} }], fest: { S01: { Deutsch: 2.5, Mathematik: 3 } } }));
+  expect(ber).toEqual({ reihen: [{ id: "x1", fach: "Deutsch", art: "m", d: "2026-10-01", t: "ok", p: "", w: { S01: 2.5 } }], fest: { S01: { Mathematik: 3 } } });
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
@@ -446,7 +504,7 @@ test("Ansicht: Reiter, Erfassen-Arten, Listen und Karten aus- und wieder einblen
   expect(await page.evaluate(() => sucheQuellen().some((q) => q.art === "Bereich" && q.text === "Klassenbuch"))).toBe(false);
   await expect(page.locator('[data-chg="ansichtSw"][data-v="karte:klassenbuch"]').locator("xpath=..")).toContainText("ausgeblendet, weil");
   // Erfassen: Probe ausblenden, die letzte Art bleibt immer sichtbar.
-  for (const m of ["fokus", "asv", "lzk", "app"]) await sw("mode:" + m).uncheck();
+  for (const m of ["fokus", "asv", "lzk", "noten", "app"]) await sw("mode:" + m).uncheck();
   await expect(sw("mode:beob")).toBeDisabled();
   // Listen: Klassenkasse ausblenden; sind alle Bereiche weg, verschwindet der Reiter.
   await sw("liste:kasse").uncheck();

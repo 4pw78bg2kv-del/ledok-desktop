@@ -213,7 +213,7 @@ An schulfreien Tagen, also in den Ferien, an Feiertagen, am Buß- und Bettag und
 
 ### 5.3 Erfassen
 
-Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du einen von fünf Modi und rechts das Datum.
+Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du einen von sechs Modi und rechts das Datum.
 
 ![Erfassen im Modus „Beobachtung“](bilder/erfassen-im-modus-beobachtung.jpg){width="15.0cm"}
 
@@ -226,6 +226,18 @@ Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du 
 **Fokuswoche.** Wie der Fokustag, aber jede Wochentagsgruppe ist nur alle fünf Wochen dran. Ein Wert gilt für die ganze Woche. Voreingestellt für das Arbeits- und Sozialverhalten (ASV).
 
 **Probe.** 1. Fach wählen, 2. Kompetenzen wählen, 3. Punkte oder Prozent je Kind eintragen. LeDoK rechnet linear um: 0 % = 1, 50 % = 5, 100 % = 9. Fehlende Kinder markierst du als „fehlt“.
+
+In der Auswertung einer Probe steht unten die Karte **Probennoten**. Dort legst du den Notenschlüssel fest: ab wie viel Prozent es die Note 1 bis 5 gibt, darunter eine 6. Voreingestellt sind 95, 80, 60, 40 und 20 %; was du änderst, merkt sich LeDoK für die nächste Probe. Darunter siehst du den Notenspiegel. Mit **Noten ins Notenbuch übernehmen** landen die Noten der Kinder ab Jahrgangsstufe 2 als schriftliche Note im Notenbuch. Änderst du die Probe später, übernimmst du die Noten mit **Noten im Notenbuch aktualisieren** neu.
+
+**Notenbuch.** Hier führst du ab Jahrgangsstufe 2 die Noten je Fach. Mit **＋ Schriftliche Note** oder **＋ Mündliche Note** trägst du eine Note für die ganze Klasse ein: Bezeichnung, Datum, dann je Kind eine Note von 1 bis 6, auch Zwischenwerte wie 2,5. Enter springt zum nächsten Kind, leere Felder zählen nicht. Ein Klick auf den Spaltenkopf öffnet eine Spalte wieder zum Bearbeiten oder Löschen.
+
+Je Kind zeigt LeDoK den Durchschnitt der schriftlichen und der mündlichen Noten und daraus den Gesamtwert. Voreingestellt zählen schriftliche Noten doppelt (Gewichtung 2 : 1). Die Gewichtung stellst du je Fach oben rechts um, zum Beispiel auf 1 : 1 für Sport. In der Spalte **Zeugnisnote** steht grau der gerundete Gesamtwert als Vorschlag. Trägst du selbst eine Note ein, gilt deine. ⚖ markiert einen Gesamtwert von genau ,5: Da entscheidest du. **Drucken** gibt das Notenbuch des Fachs aus. Beim Schuljahreswechsel beginnt das Notenbuch leer.
+
+![Das Notenbuch für Deutsch](bilder/notenbuch.jpg){width="15.0cm"}
+
+Hast du Kinder in Jahrgangsstufe 4, gibt es zusätzlich die Ansicht **Übertritt Jgst. 4**. Sie zeigt je Kind die Noten in Deutsch, Mathematik und HSU (deine festgelegte Zeugnisnote oder den Vorschlag, in Klammern den genauen Schnitt) und daraus die Gesamtdurchschnittsnote fürs Übertrittszeugnis. Bis 2,33 ist der Übertritt an Gymnasium, Realschule oder Mittelschule möglich, bis 2,66 an Realschule oder Mittelschule. Das ist eine Rechenhilfe für die Zeit bis zum Übertrittszeugnis Anfang Mai. Maßgeblich sind die Noten, die du dort einträgst.
+
+![Die Übertrittsübersicht](bilder/uebertritt.jpg){width="15.0cm"}
 
 **Lern-App.** Hier überträgst du Ergebnisse aus einer Lern-App wie ANTON, die die Kinder in der Schule nutzen. Trage oben den Namen der App ein (LeDoK merkt ihn sich) und auf Wunsch die Übung. Dann gibst du je Kind entweder den Prozentwert ein, den die App zeigt, und drückst Enter, oder du klickst gleich einen Wert von 1 bis 9. LeDoK rechnet Prozent wie bei der Probe um und springt zum nächsten Kind. Hier stehen alle Themen des Fachs, auch solche, die sonst am Fokustag dran sind.
 
