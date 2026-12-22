@@ -275,7 +275,7 @@ Im Reiter **Kind** siehst du alles zu einem Kind. Mit ‹ und › oder der Auswa
 -   **Freitext-Journal:** Notizen nach Kategorien, verschlüsselt gespeichert.
 -   **Elterngespräch:** Mit **＋ Elterngespräch …** im Freitext-Journal hältst du ein Gespräch mit den Eltern fest: Datum, Anlass, Teilnehmende, Inhalt, Vereinbarungen (was, wer, bis wann) und auf Wunsch den nächsten Termin. Das Gespräch steht danach im Journal unter der Kategorie „Elterngespräch“. Dort hakst du Vereinbarungen als erledigt ab, druckst mit 🖨 ein **Gesprächsprotokoll** mit Unterschriftszeilen und übernimmst offene Vereinbarungen mit **→ Förderplan** als Ziele in den Förderplan des Kindes. Mit ✎ bearbeitest du das Gespräch.
 
-![Ein Elterngespräch festhalten](bilder/elterngespraech.png){width="15.0cm"}
+![Ein Elterngespräch festhalten](bilder/elterngespraech.jpg){width="15.0cm"}
 
 -   **Übergabe** (nur Klassenlehrkraft): ein einzelnes Kind als verschlüsselte Datei an eine andere Klasse weitergeben, z. B. bei einem Klassenwechsel.
 -   **Bericht / Zeugnistext:** ein Entwurf aus den Textbausteinen. Du überarbeitest ihn direkt im Feld; LeDoK speichert beim Tippen. **Neu erzeugen** verwirft deine Überarbeitung.
@@ -330,7 +330,7 @@ Der **Sammelexport** erzeugt Druckseiten für alle Kinder auf einmal. Vor jedem 
 
 **LEG-Phase (Assistent).** Mit **Assistent öffnen** über dem LEG-Planer führt dich LeDoK in neun Schritten durch die Zeit der Lernentwicklungsgespräche. Wie beim Schuljahresbeginn setzt du die Haken selbst; LeDoK merkt sie sich je Halbjahr. Oben wählst du wie im Sammelexport die Jahrgangsstufe.
 
-![Der Assistent „LEG-Phase“](bilder/legphase.png){width="15.0cm"}
+![Der Assistent „LEG-Phase“](bilder/legphase.jpg){width="15.0cm"}
 
 1.  **Datenlage prüfen:** LeDoK nennt alle Kinder mit roter Datenlage und die betroffenen Fächer. Ein Klick auf ein Kind öffnet seine Seite. Rot heißt: im Halbjahr weniger als zwei Themen oder seit sechs Wochen keine Beobachtung.
 2.  **Arbeits- und Sozialverhalten einschätzen:** Kinder mit weniger als zwei Merkmalen im Halbjahr; **Zur Fokuswoche** öffnet die passende Erfassung.
