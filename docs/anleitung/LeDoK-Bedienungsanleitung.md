@@ -818,7 +818,7 @@ Wenn etwas nicht funktioniert, erstellst du einen Problembericht: unten rechts *
 
 ### Hilfe in der App
 
-Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung mit den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
+Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung, und zwar gleich bei dem Kapitel, das zu der Seite passt, auf der du gerade bist: aus **Listen** heraus bei „Listen, Kasse, Fehltage & Klassenrat“, aus **Einstellungen → Daten & Sicherheit** bei „Datenschutz & Sicherung“. Mit **← zurück zu …** kehrst du auf diese Seite zurück. Die Kurzanleitung hat die Kapitel den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
 
 ### Demnächst
 

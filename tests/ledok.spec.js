@@ -100,6 +100,29 @@ test("Hilfe bietet die Bedienungsanleitung als Word-Datei an", async ({ page }) 
   expect(require("crypto").createHash("sha256").update(datei).digest("hex")).toBe(sha);
 });
 
+test("Hilfe ist vollständig und öffnet beim passenden Kapitel", async ({ page }) => {
+  await neueKlasse(page);
+  // „?“ auf Listen springt zum Kapitel Listen, „zurück“ führt wieder hin
+  await page.click('nav.tabs [data-v="listen"]');
+  await page.keyboard.press("?");
+  await expect(page.locator("#h-listen")).toBeInViewport();
+  await page.click('[data-act="hilfeZurueck"]');
+  expect(await page.evaluate(() => UI.tab)).toBe("listen");
+  // aus einer Einstellungsseite heraus
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await page.click('.hilfebtn');
+  await expect(page.locator("#h-schutz")).toBeInViewport();
+  await page.click('[data-act="hilfeZurueck"]');
+  expect(await page.evaluate(() => [UI.tab, UI.einst])).toEqual(["einst", "daten"]);
+  // Jede Erfassungsart und die wichtigsten Funktionen kommen in der Hilfe vor
+  await page.keyboard.press("?");
+  const text = await page.locator(".hilfe").innerText();
+  const modi = await page.evaluate(() => ERF_MODI.map((m) => m[1]));
+  for (const m of modi) expect(text, `Erfassungsart ${m}`).toContain(m);
+  for (const w of ["LEG-Planer", "Förderplan", "Sichtschutz", "Datenprüfung", "Lern-App"]) expect(text).toContain(w);
+  expect(text).not.toContain("vier Modi");
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
