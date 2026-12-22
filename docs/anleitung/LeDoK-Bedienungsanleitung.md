@@ -730,6 +730,12 @@ Die Löschfunktionen für echte Daten legen vorher automatisch eine verschlüsse
 
 Die Sicherung „vor-loeschen“ holst du mit dem bisherigen Passwort über **Sicherungskopie laden** zurück. Sie bleibt höchstens 90 Tage liegen. Sollen die gelöschten Daten auch aus den Sicherungen sofort verschwinden, nutze danach **Ältere Sicherungen löschen …** (siehe oben). LeDoK weist nach dem Löschen von Kindern darauf hin.
 
+### Papierkorb
+
+Löschst du ein einzelnes Kind, eine Notiz oder eine Probe, landet sie zuerst im **Papierkorb** unter **Einstellungen → Daten & Sicherheit**. Dort holst du sie 30 Tage lang mit **Zurückholen** zurück, beim Kind samt Bewertungen, Notizen, Texten, Förderplan und Fehltagen. Ist das Kürzel inzwischen vergeben, bekommt das Kind ein neues. Einträge in Sammellisten, Diensten und im Klassenrat kommen nicht zurück. Nach 30 Tagen löscht LeDoK alles im Papierkorb endgültig; mit ✕ oder **Papierkorb leeren …** geht das sofort. Der Papierkorb ist wie alles andere verschlüsselt.
+
+![Der Papierkorb](bilder/papierkorb.jpg){width="12.0cm"}
+
 ### Aufbewahrung: Daten früherer Schuljahre löschen
 
 Unter **Einstellungen → Daten & Sicherheit → Aufbewahrung** zeigt LeDoK für jedes frühere Schuljahr, wie viele Bewertungen, Notizen, Texte, Fehltage, Klassenbucheinträge und Proben noch gespeichert sind. Mit **Löschen …** entfernst du alle Daten eines Schuljahres, wenn die Aufbewahrungsfrist deiner Schule abgelaufen ist. Kinder, Raster und Einstellungen bleiben, das aktuelle Schuljahr ist nie betroffen. Zur Bestätigung tippst du „LÖSCHEN“ ein; vorher legt LeDoK eine Sicherung an.

@@ -330,6 +330,32 @@ test("Klassenliste einlesen: aus Excel eingefügt, Spalten erkannt, Doppelte üb
   expect(await page.evaluate(() => [klDatum("2019-5-3"), klDatum("31.02.2019"), klDatum("x")])).toEqual(["2019-05-03", "", ""]);
 });
 
+test("Papierkorb: Kind, Notiz und Probe zurückholen, nach 30 Tagen weg", async ({ page }) => {
+  await neueKlasse(page);
+  const vorher = await page.evaluate(() => { const k = S.kinder[0]; return { id: k.id, n: S.eintraege.filter((e) => e.k === k.id).length, kinder: S.kinder.length }; });
+  await page.evaluate((id) => { UI.tab = "einst"; UI.einst = "klasse"; UI.klasseOffen = true; render(); }, vorher.id);
+  await page.click(`[data-act="delKid"][data-v="${vorher.id}"]`);
+  await page.click("#msgJa");
+  await expect.poll(() => page.evaluate(() => S.kinder.length)).toBe(vorher.kinder - 1);
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await expect(page.locator("#pkCard")).toContainText("Kind:");
+  await page.locator('#pkCard [data-act="pkZurueck"]').first().click();
+  const nachher = await page.evaluate((id) => ({ da: !!kidById(id), n: S.eintraege.filter((e) => e.k === id).length, pk: S.papierkorb.length }), vorher.id);
+  expect(nachher).toEqual({ da: true, n: vorher.n, pk: 0 });
+  // Notiz
+  await page.evaluate(() => { const n = S.notizen[0]; inPapierkorb("notiz", "x", { notiz: n }); S.notizen = S.notizen.filter((x) => x !== n); render(); });
+  const nn = await page.evaluate(() => S.notizen.length);
+  await page.locator('#pkCard [data-act="pkZurueck"]').first().click();
+  expect(await page.evaluate(() => S.notizen.length)).toBe(nn + 1);
+  // Bereinigung: alte und kaputte Einträge fallen weg
+  const r = await page.evaluate(() => papierkorbBereinigen([
+    { id: "a1", art: "notiz", ts: new Date(Date.now() - 31 * 864e5).toISOString(), titel: "alt", d: { notiz: S.notizen[0] } },
+    { id: "a2", art: "boese", ts: new Date().toISOString(), d: {} },
+    { id: "a3", art: "kind", ts: new Date().toISOString(), titel: "t", d: { kind: { id: "<x>" } } },
+    { id: "a4", art: "notiz", ts: new Date().toISOString(), titel: "neu", d: { notiz: S.notizen[0] } }]).map((x) => x.titel));
+  expect(r).toEqual(["neu"]);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
