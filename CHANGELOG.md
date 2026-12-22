@@ -9,6 +9,8 @@ Neue Einträge kommen zuerst unter **Unveröffentlicht** und wandern beim Releas
 
 ## Unveröffentlicht
 
+## 1.2.0 (Beta)
+
 **Neu**
 - **Notenbuch:** Unter **Erfassen → Notenbuch** führst du ab Jahrgangsstufe 2 schriftliche und mündliche Noten je Fach. LeDoK rechnet die Durchschnitte und einen Gesamtwert aus, voreingestellt zählen schriftliche Noten doppelt (je Fach änderbar). Die Zeugnisnote schlägt LeDoK vor, festlegen kannst du sie selbst.
 - **Probennoten:** In der Auswertung einer Probe legst du den Notenschlüssel fest, siehst den Notenspiegel und übernimmst die Noten mit einem Klick ins Notenbuch.
