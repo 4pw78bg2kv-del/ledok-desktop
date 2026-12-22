@@ -150,6 +150,42 @@ test("LEG-Phase: Assistent und Karte auf Heute", async ({ page }) => {
   expect(karte).toContain("Assistent öffnen");
 });
 
+test("Elterngespräch: Protokoll, Vereinbarungen auf Heute und in den Förderplan", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => { UI.kind = S.kinder[0].id; UI.tab = "kind"; render(); });
+  await page.click('[data-act="gesprNeu"]');
+  await page.fill("#gfAnlass", "Sorge der Eltern");
+  await page.fill("#gfInhalt", "Lesen fällt <b>schwer</b>.");
+  const heute = await page.evaluate(() => today());
+  await page.locator(".gvText").first().fill("täglich 10 Minuten lesen");
+  await page.locator(".gvWer").first().fill("Eltern");
+  await page.locator(".gvBis").first().fill(heute);
+  await page.click('#gf button[type="submit"]');
+  const n = await page.evaluate(() => S.notizen.filter((x) => x.g).pop());
+  expect(n.kat).toBe("Elterngespräch");
+  expect(n.g.vereinb).toHaveLength(1);
+  expect(n.text).toContain("täglich 10 Minuten lesen");
+  // fällige Vereinbarung auf Heute
+  await page.click('nav.tabs [data-v="heute"]');
+  await expect(page.locator("#vereinbHeute")).toContainText("täglich 10 Minuten lesen");
+  // in den Förderplan übernehmen
+  await page.evaluate(() => { UI.tab = "kind"; render(); });
+  await page.click('[data-act="gesprFp"]');
+  expect(await page.evaluate((k) => S.foerderplaene[k].ziele.map((z) => z.text), n.k)).toContain("täglich 10 Minuten lesen");
+  // erledigt abhaken: verschwindet von Heute
+  await page.locator('[data-chg="gesprOk"]').first().check();
+  await page.click('nav.tabs [data-v="heute"]');
+  await expect(page.locator("#vereinbHeute")).toHaveCount(0);
+  // Druck ohne HTML aus der Eingabe
+  const html = await page.evaluate(() => gesprSeite(S.notizen.find((x) => x.g)));
+  expect(html).toContain("&lt;b&gt;schwer");
+  // Bereinigung beim Einlesen
+  const g = await page.evaluate(() => gesprBereinigen({ d: "kaputt", vereinb: [{ text: "x", bis: "<script>" }, { text: "" }], anlass: 5 }));
+  expect(g).toEqual(expect.objectContaining({ d: "", anlass: "" }));
+  expect(g.vereinb).toHaveLength(1);
+  expect(g.vereinb[0].bis).toBe("");
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');

@@ -187,6 +187,8 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 
 **Lernstand im Blick**
 
+-   **LEG-Phase:** erscheint im 1. Halbjahr ab sieben Wochen vor den Frühjahrsferien und führt zum Assistenten für die Lernentwicklungsgespräche (siehe Sammelexport).
+-   **Vereinbarungen:** Vereinbarungen aus Elterngesprächen, die in den nächsten sieben Tagen fällig oder schon überfällig sind. Mit dem Kästchen hakst du sie ab.
 -   **Größte Schwierigkeiten:** Kinder, die bei aktuellen Themen mehr als 1 Punkt unter der Erwartung liegen. Zuerst stehen die vier Kinder mit dem größten Abstand, mehr anzeigen zeigt bis zu acht. Wie wird das berechnet? klappt die Erklärung auf, ebenso bei Fallender Trend.
 -   **Fallender Trend:** Kinder, deren Stand in einem Fach im Schuljahr deutlich gesunken ist.
 -   **Wenig beobachtet:** Kinder mit wenigen Einträgen in den letzten 4 Wochen.
@@ -271,6 +273,10 @@ Im Reiter **Kind** siehst du alles zu einem Kind. Mit ‹ und › oder der Auswa
 -   **Themen nur beim Kind:** Themen, die im Raster auf „nur beim Kind“ stehen, bewertest du hier.
 -   **Lernverlauf:** Diagramme je Fach oder je Thema, auch zum Drucken.
 -   **Freitext-Journal:** Notizen nach Kategorien, verschlüsselt gespeichert.
+-   **Elterngespräch:** Mit **＋ Elterngespräch …** im Freitext-Journal hältst du ein Gespräch mit den Eltern fest: Datum, Anlass, Teilnehmende, Inhalt, Vereinbarungen (was, wer, bis wann) und auf Wunsch den nächsten Termin. Das Gespräch steht danach im Journal unter der Kategorie „Elterngespräch“. Dort hakst du Vereinbarungen als erledigt ab, druckst mit 🖨 ein **Gesprächsprotokoll** mit Unterschriftszeilen und übernimmst offene Vereinbarungen mit **→ Förderplan** als Ziele in den Förderplan des Kindes. Mit ✎ bearbeitest du das Gespräch.
+
+![Ein Elterngespräch festhalten](bilder/elterngespraech.png){width="15.0cm"}
+
 -   **Übergabe** (nur Klassenlehrkraft): ein einzelnes Kind als verschlüsselte Datei an eine andere Klasse weitergeben, z. B. bei einem Klassenwechsel.
 -   **Bericht / Zeugnistext:** ein Entwurf aus den Textbausteinen. Du überarbeitest ihn direkt im Feld; LeDoK speichert beim Tippen. **Neu erzeugen** verwirft deine Überarbeitung.
 -   **LEG-Bogen:** Stärken, Übungsfelder, Fachstand, Ziele und Vereinbarung prüfen und anpassen. Beim Drucken fragt LeDoK Nachname und Geburtsdatum für den Kopf ab; du entscheidest, ob sie verschlüsselt gespeichert werden.
