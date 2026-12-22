@@ -187,6 +187,8 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 
 **Lernstand im Blick**
 
+-   **LEG-Phase:** erscheint im 1. Halbjahr ab sieben Wochen vor den Frühjahrsferien und führt zum Assistenten für die Lernentwicklungsgespräche (siehe Sammelexport).
+-   **Vereinbarungen:** Vereinbarungen aus Elterngesprächen, die in den nächsten sieben Tagen fällig oder schon überfällig sind. Mit dem Kästchen hakst du sie ab.
 -   **Größte Schwierigkeiten:** Kinder, die bei aktuellen Themen mehr als 1 Punkt unter der Erwartung liegen. Zuerst stehen die vier Kinder mit dem größten Abstand, mehr anzeigen zeigt bis zu acht. Wie wird das berechnet? klappt die Erklärung auf, ebenso bei Fallender Trend.
 -   **Fallender Trend:** Kinder, deren Stand in einem Fach im Schuljahr deutlich gesunken ist.
 -   **Wenig beobachtet:** Kinder mit wenigen Einträgen in den letzten 4 Wochen.
@@ -271,6 +273,10 @@ Im Reiter **Kind** siehst du alles zu einem Kind. Mit ‹ und › oder der Auswa
 -   **Themen nur beim Kind:** Themen, die im Raster auf „nur beim Kind“ stehen, bewertest du hier.
 -   **Lernverlauf:** Diagramme je Fach oder je Thema, auch zum Drucken.
 -   **Freitext-Journal:** Notizen nach Kategorien, verschlüsselt gespeichert.
+-   **Elterngespräch:** Mit **＋ Elterngespräch …** im Freitext-Journal hältst du ein Gespräch mit den Eltern fest: Datum, Anlass, Teilnehmende, Inhalt, Vereinbarungen (was, wer, bis wann) und auf Wunsch den nächsten Termin. Das Gespräch steht danach im Journal unter der Kategorie „Elterngespräch“. Dort hakst du Vereinbarungen als erledigt ab, druckst mit 🖨 ein **Gesprächsprotokoll** mit Unterschriftszeilen und übernimmst offene Vereinbarungen mit **→ Förderplan** als Ziele in den Förderplan des Kindes. Mit ✎ bearbeitest du das Gespräch.
+
+![Ein Elterngespräch festhalten](bilder/elterngespraech.jpg){width="15.0cm"}
+
 -   **Übergabe** (nur Klassenlehrkraft): ein einzelnes Kind als verschlüsselte Datei an eine andere Klasse weitergeben, z. B. bei einem Klassenwechsel.
 -   **Bericht / Zeugnistext:** ein Entwurf aus den Textbausteinen. Du überarbeitest ihn direkt im Feld; LeDoK speichert beim Tippen. **Neu erzeugen** verwirft deine Überarbeitung.
 -   **LEG-Bogen:** Stärken, Übungsfelder, Fachstand, Ziele und Vereinbarung prüfen und anpassen. Beim Drucken fragt LeDoK Nachname und Geburtsdatum für den Kopf ab; du entscheidest, ob sie verschlüsselt gespeichert werden.
@@ -321,6 +327,24 @@ Der **Sammelexport** erzeugt Druckseiten für alle Kinder auf einmal. Vor jedem 
 -   **Terminliste drucken:** alle Kinder, sortiert nach Tag und Uhrzeit, mit Kästchen für „geführt“.
 
 ![Druckvorschau der Einladungen](bilder/druckvorschau-der-einladungen.jpg){width="15.0cm"}
+
+**LEG-Phase (Assistent).** Mit **Assistent öffnen** über dem LEG-Planer führt dich LeDoK in neun Schritten durch die Zeit der Lernentwicklungsgespräche. Wie beim Schuljahresbeginn setzt du die Haken selbst; LeDoK merkt sie sich je Halbjahr. Oben wählst du wie im Sammelexport die Jahrgangsstufe.
+
+![Der Assistent „LEG-Phase“](bilder/legphase.jpg){width="15.0cm"}
+
+1.  **Datenlage prüfen:** LeDoK nennt alle Kinder mit roter Datenlage und die betroffenen Fächer. Ein Klick auf ein Kind öffnet seine Seite. Rot heißt: im Halbjahr weniger als zwei Themen oder seit sechs Wochen keine Beobachtung.
+2.  **Arbeits- und Sozialverhalten einschätzen:** Kinder mit weniger als zwei Merkmalen im Halbjahr; **Zur Fokuswoche** öffnet die passende Erfassung.
+3.  **Rückmeldungen der Fachlehrkräfte einlesen:** mit dem Datum der letzten Rückmeldung je Fachlehrkraft.
+4.  **Gesprächstermine vergeben** im LEG-Planer.
+5.  **Einladungen drucken** und die Terminliste.
+6.  **LEG-Bögen prüfen und drucken.**
+7.  **Gespräche führen und abhaken** („geführt“ im LEG-Planer).
+8.  **Vereinbarungen festhalten** im Förderplan des Kindes.
+9.  **Sicherungskopie anlegen.**
+
+Ab sieben Wochen vor den Frühjahrsferien zeigt **Heute** im 1. Halbjahr die Karte **LEG-Phase** mit den verbleibenden Schultagen, den vergebenen Terminen und geführten Gesprächen. Sie führt ebenfalls zum Assistenten und lässt sich unter Einstellungen → Ansicht ausblenden.
+
+![Die Karte „LEG-Phase“ auf Heute](bilder/legphase-heute.png){width="8.0cm"}
 
 ### 5.7 Listen
 
@@ -694,6 +718,12 @@ Die Sicherung „vor-loeschen“ holst du mit dem bisherigen Passwort über **Si
 
 Unter **Einstellungen → Daten & Sicherheit → Daten prüfen** sucht LeDoK nach Resten, die zu keinem Kind oder Thema mehr gehören, etwa nach dem Löschen eines Kindes in einer älteren Version oder nach einem Import. Gezählt werden Bewertungen zu Kindern oder Themen, die es nicht mehr gibt, sowie Notizen, Berichte und LEG-Texte, Förderpläne und Fehltage ohne Kind. Ist alles in Ordnung, sagt LeDoK das. Sonst zeigt es die Zahlen und bietet **Aufräumen** an; vorher legt es automatisch eine Sicherung an. Bewertungen mit einem Datum in der Zukunft werden nur gemeldet, nicht gelöscht. Prüfe sie unter **Kind**.
 
+### Datenschutz-Steckbrief
+
+Unter **Einstellungen → Daten & Sicherheit → Datenschutz-Steckbrief** druckst du eine Übersicht für Schulleitung und Datenschutzbeauftragte. LeDoK füllt sie aus deinen Einstellungen aus: Zweck, betroffene Personen, Datenarten, Speicherort, Verschlüsselung, Netzwerk, Zugriffsschutz, Schulschlüssel und Hersteller-Support, Empfänger (deine Fachlehrkräfte mit ihren Fächern), Sicherungen und Löschung. Schülerdaten stehen nicht darin. Die Schule ergänzt ihre eigenen Angaben, etwa die Verantwortlichen, und kann den Steckbrief als Grundlage für ihr Verzeichnis der Verarbeitungstätigkeiten nutzen.
+
+![Der Datenschutz-Steckbrief in der Druckvorschau](bilder/steckbrief.jpg){width="15.0cm"}
+
 ### CSV-Export und -Import
 
 Unter **Daten & Sicherheit** kannst du alle Bewertungen und Freitexte der Klasse als Tabelle herunterladen, nur mit Kürzeln und ohne Namen. Die Datei ist **unverschlüsselt**: Speichere sie nur auf dem verschlüsselten Gerät und lösche sie nach Gebrauch. Beim Import entscheidest du für jedes Kürzel, ob ein neues Kind angelegt oder ein bestehendes ergänzt wird. Der Import von Klassenlisten aus anderen Programmen ist geplant, aber noch nicht enthalten.
@@ -818,7 +848,7 @@ Wenn etwas nicht funktioniert, erstellst du einen Problembericht: unten rechts *
 
 ### Hilfe in der App
 
-Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung mit den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
+Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung, und zwar gleich bei dem Kapitel, das zu der Seite passt, auf der du gerade bist: aus **Listen** heraus bei „Listen, Kasse, Fehltage & Klassenrat“, aus **Einstellungen → Daten & Sicherheit** bei „Datenschutz & Sicherung“. Mit **← zurück zu …** kehrst du auf diese Seite zurück. Die Kurzanleitung hat die Kapitel den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
 
 ### Demnächst
 

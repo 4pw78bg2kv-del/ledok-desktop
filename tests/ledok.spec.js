@@ -100,6 +100,108 @@ test("Hilfe bietet die Bedienungsanleitung als Word-Datei an", async ({ page }) 
   expect(require("crypto").createHash("sha256").update(datei).digest("hex")).toBe(sha);
 });
 
+test("Hilfe ist vollständig und öffnet beim passenden Kapitel", async ({ page }) => {
+  await neueKlasse(page);
+  // „?“ auf Listen springt zum Kapitel Listen, „zurück“ führt wieder hin
+  await page.click('nav.tabs [data-v="listen"]');
+  await page.keyboard.press("?");
+  await expect(page.locator("#h-listen")).toBeInViewport();
+  await page.click('[data-act="hilfeZurueck"]');
+  expect(await page.evaluate(() => UI.tab)).toBe("listen");
+  // aus einer Einstellungsseite heraus
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await page.click('.hilfebtn');
+  await expect(page.locator("#h-schutz")).toBeInViewport();
+  await page.click('[data-act="hilfeZurueck"]');
+  expect(await page.evaluate(() => [UI.tab, UI.einst])).toEqual(["einst", "daten"]);
+  // Jede Erfassungsart und die wichtigsten Funktionen kommen in der Hilfe vor
+  await page.keyboard.press("?");
+  const text = await page.locator(".hilfe").innerText();
+  const modi = await page.evaluate(() => ERF_MODI.map((m) => m[1]));
+  for (const m of modi) expect(text, `Erfassungsart ${m}`).toContain(m);
+  for (const w of ["LEG-Planer", "Förderplan", "Sichtschutz", "Datenprüfung", "Lern-App"]) expect(text).toContain(w);
+  expect(text).not.toContain("vier Modi");
+});
+
+test("LEG-Phase: Assistent und Karte auf Heute", async ({ page }) => {
+  await neueKlasse(page);
+  // Zeitfenster: sieben Wochen vor den Frühjahrsferien, nur im 1. Halbjahr
+  const fenster = await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27"; S.meta.halbjahr = 1;
+    const r = [legPhaseEnde(), legPhaseAktiv("2027-01-15"), legPhaseAktiv("2026-11-02"), legPhaseAktiv("2027-02-08")];
+    S.meta.halbjahr = 2; r.push(legPhaseAktiv("2027-01-15")); S.meta.halbjahr = 1;
+    return r;
+  });
+  expect(fenster).toEqual(["2027-02-08", true, false, false, false]);
+  await page.click('nav.tabs [data-v="export"]');
+  await page.click('[data-act="tab"][data-v="legphase"]');
+  await expect(page.locator("h2", { hasText: "LEG-Phase" })).toBeVisible();
+  await expect(page.locator(".sjstep")).toHaveCount(9);
+  await expect(page.locator(".sjstep").first()).toContainText("Datenlage");
+  await page.locator('[data-chg="legCheck"][data-v="datenlage"]').check();
+  await expect(page.locator("h2 + .muted")).toContainText("1 von 9");
+  expect(await page.evaluate(() => S.meta.legCheck["2026/27-1"].datenlage)).toBe(true);
+  // „Zur Fokuswoche“ springt in die Erfassung
+  await page.click('[data-act="legModus"][data-v="asv"]');
+  expect(await page.evaluate(() => [UI.tab, UI.mode])).toEqual(["erfassen", "asv"]);
+  // Karte auf Heute lässt sich zeichnen
+  const karte = await page.evaluate(() => legPhaseCard("2027-01-15"));
+  expect(karte).toContain("LEG-Phase");
+  expect(karte).toContain("Assistent öffnen");
+});
+
+test("Elterngespräch: Protokoll, Vereinbarungen auf Heute und in den Förderplan", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => { UI.kind = S.kinder[0].id; UI.tab = "kind"; render(); });
+  await page.click('[data-act="gesprNeu"]');
+  await page.fill("#gfAnlass", "Sorge der Eltern");
+  await page.fill("#gfInhalt", "Lesen fällt <b>schwer</b>.");
+  const heute = await page.evaluate(() => today());
+  await page.locator(".gvText").first().fill("täglich 10 Minuten lesen");
+  await page.locator(".gvWer").first().fill("Eltern");
+  await page.locator(".gvBis").first().fill(heute);
+  await page.click('#gf button[type="submit"]');
+  const n = await page.evaluate(() => S.notizen.filter((x) => x.g).pop());
+  expect(n.kat).toBe("Elterngespräch");
+  expect(n.g.vereinb).toHaveLength(1);
+  expect(n.text).toContain("täglich 10 Minuten lesen");
+  // fällige Vereinbarung auf Heute
+  await page.click('nav.tabs [data-v="heute"]');
+  await expect(page.locator("#vereinbHeute")).toContainText("täglich 10 Minuten lesen");
+  // in den Förderplan übernehmen
+  await page.evaluate(() => { UI.tab = "kind"; render(); });
+  await page.click('[data-act="gesprFp"]');
+  expect(await page.evaluate((k) => S.foerderplaene[k].ziele.map((z) => z.text), n.k)).toContain("täglich 10 Minuten lesen");
+  // erledigt abhaken: verschwindet von Heute
+  await page.locator('[data-chg="gesprOk"]').first().check();
+  await page.click('nav.tabs [data-v="heute"]');
+  await expect(page.locator("#vereinbHeute")).toHaveCount(0);
+  // Druck ohne HTML aus der Eingabe
+  const html = await page.evaluate(() => gesprSeite(S.notizen.find((x) => x.g)));
+  expect(html).toContain("&lt;b&gt;schwer");
+  // Bereinigung beim Einlesen
+  const g = await page.evaluate(() => gesprBereinigen({ d: "kaputt", vereinb: [{ text: "x", bis: "<script>" }, { text: "" }], anlass: 5 }));
+  expect(g).toEqual(expect.objectContaining({ d: "", anlass: "" }));
+  expect(g.vereinb).toHaveLength(1);
+  expect(g.vereinb[0].bis).toBe("");
+});
+
+test("Datenschutz-Steckbrief: ohne Schülerdaten, mit Fachlehrkräften und Schutzangaben", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => { S.meta.schule = "GS Musterstadt"; S.meta.fachlehrer.push({ id: "fl1", name: "Frau <i>Test</i>", faecher: ["Sport"], asv: false, namen: false, kinder: [], alle: true }); });
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await page.click('[data-act="printSteckbrief"]');
+  const vorschau = page.locator("#dlg");
+  await expect(vorschau).toContainText("Datenschutz-Steckbrief LeDoK");
+  await expect(vorschau).toContainText("GS Musterstadt");
+  await expect(vorschau).toContainText("Frau <i>Test</i> (Sport, nur Kürzel)");
+  await expect(vorschau).toContainText("AES-256-GCM");
+  const html = await page.evaluate(() => steckbriefSeite());
+  const namen = await page.evaluate(() => S.kinder.map((k) => k.vorname).filter(Boolean));
+  for (const n of namen) expect(html).not.toContain(n);
+  expect(html).not.toMatch(/undefined|NaN/);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
