@@ -10,6 +10,7 @@ Neue Einträge kommen zuerst unter **Unveröffentlicht** und wandern beim Releas
 ## Unveröffentlicht
 
 **Neu**
+- **Klassenliste einlesen:** Unter **Einstellungen → Klasse** und im Schuljahres-Assistenten übernimmst du die ganze Klasse aus einer Liste der Schulverwaltung: aus Excel kopieren und einfügen oder eine CSV-Datei wählen. LeDoK erkennt die Spalten, zeigt eine Vorschau und überspringt Kinder, die es schon gibt. Nachnamen und Geburtsdaten übernimmt es nur auf Wunsch.
 - **Auskunft für Eltern:** Unter **Kind → Übergabe** druckt **Auskunft drucken** alle zu einem Kind gespeicherten Daten auf einer Seite, zum Beispiel wenn Eltern nach Art. 15 DSGVO fragen.
 - **Geburtstage:** Auf **Heute** zeigt die Karte **Geburtstage**, wer in den nächsten sieben Tagen Geburtstag hat. Sie erscheint, wenn in der Klassenliste Geburtsdaten eingetragen sind, und lässt sich unter **Ansicht** ausblenden.
 - **Hausaufgaben drucken:** Im **Klassenbuch** druckst du die Hausaufgaben einer Woche als Blatt für Eltern oder die Hausaufgabenbetreuung, ohne Schülernamen.

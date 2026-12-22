@@ -538,6 +538,10 @@ Der Bereich, in dem du gerade bist, ist farbig markiert und zeigt darunter in ei
 
 **Klasse.** Schule, Klasse, Lehrkraft, Schuljahr und die Klassenliste. Weil sie Klarnamen enthält, fragt LeDoK hier noch einmal nach deinem Passwort. Je Kind trägst du Kürzel, Vorname, Nachname, Geburtsdatum, Klasse (eigene oder Parallelklasse), Jahrgangsstufe, Fokustag, Fächer, Lernniveau und Pronomen ein. Mit **Mehrere auf einmal …** legst du viele Kinder schnell an, mit **Kind importieren …** übernimmst du eine Übergabedatei oder eine LeDoK-CSV. **Fokustage neu verteilen** verteilt alle Kinder gleichmäßig auf Montag bis Freitag.
 
+**Klassenliste einlesen …** übernimmt viele Kinder auf einmal aus einer Liste der Schulverwaltung. Du kopierst die Liste in Excel (mit Überschriftenzeile) und fügst sie ein, oder du wählst eine CSV-Datei, zum Beispiel den ASV-Export aus dem Sekretariat. LeDoK erkennt Spalten wie Rufname/Vorname, Familienname, Geburtsdatum, Jahrgangsstufe, Klasse und Geschlecht; über die Auswahlfelder ordnest du sie anders zu. In der Vorschau wählst du die Kinder aus. Kinder, die es schon gibt, sind markiert und nicht angehakt. Nachnamen und Geburtsdaten übernimmt LeDoK nur, wenn du das ankreuzt; aus dem Geschlecht schlägt es das Pronomen vor. Umlaute aus älteren Excel-Dateien werden richtig gelesen. Lösche die CSV-Datei danach, denn sie enthält Klarnamen unverschlüsselt.
+
+![Klassenliste einlesen: Spalten zuordnen und Kinder auswählen](bilder/klassenliste-einlesen.jpg){width="15.0cm"}
+
 **Fachlehrkräfte.** Siehe Kapitel 6.
 
 **Schuljahr.** Der Schuljahres-Assistent führt in 12 Schritten durch den Wechsel. Die Haken setzt du selbst; sie werden je Schuljahr gespeichert.
@@ -871,12 +875,6 @@ Wenn etwas nicht funktioniert, erstellst du einen Problembericht: unten rechts *
 ### Hilfe in der App
 
 Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung, und zwar gleich bei dem Kapitel, das zu der Seite passt, auf der du gerade bist: aus **Listen** heraus bei „Listen, Kasse, Fehltage & Klassenrat“, aus **Einstellungen → Daten & Sicherheit** bei „Datenschutz & Sicherung“. Mit **← zurück zu …** kehrst du auf diese Seite zurück. Die Kurzanleitung hat die Kapitel den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
-
-### Demnächst
-
-Vorgeschlagen, aber noch nicht umgesetzt:
-
--   **Klassenliste aus anderen Programmen importieren:** eine CSV-Datei mit Vorname, Nachname, Geburtsdatum, Jahrgangsstufe und Klasse einlesen, z. B. aus der Schulverwaltung. Bis dahin legst du Kinder mit „Mehrere auf einmal …“ an.
 
 ## 10 · Häufige Fragen und Fehlerbehebung
 

@@ -307,6 +307,29 @@ test("Auskunft, Geburtstage und Hausaufgabenblatt", async ({ page }) => {
   expect(ha).toContain("Montag");
 });
 
+test("Klassenliste einlesen: aus Excel eingefügt, Spalten erkannt, Doppelte übersprungen", async ({ page }) => {
+  await neueKlasse(page, { demo: false });
+  await page.evaluate(() => { S.kinder.push({ id: "S01", vorname: "Lena", nachname: "Muster", jgst: 1, gruppe: "A", pronomen: "", klasse: "", faecherNur: [] }); render(); });
+  await page.click('[data-act="tab"][data-v="klasse"]');
+  if (await page.locator("#klPw, .klasse-sperre input[type=password]").count()) await page.locator("#klPw, .klasse-sperre input[type=password]").first().fill(PW);
+  await page.evaluate(() => klasseImportDialog());
+  await page.fill("#klText", "Rufname\tFamilienname\tGeburtsdatum\tJgst.\tKlasse\tGeschlecht\nLena\tMuster\t03.05.2019\t2\t2a\tw\nTim\tBeispiel\t17.11.2018\t2\t2a\tm\n<img src=x>\tX\t1.1.20\t9\t\t");
+  await page.click('#klf button[type="submit"]');
+  await expect(page.locator("#klv")).toContainText("Überschrift erkannt");
+  await expect(page.locator("#klv")).toContainText("schon vorhanden");
+  await page.check("#klGeb");
+  await page.click('#klv button[type="submit"]');
+  await expect(page.locator("#dlgMsg")).toContainText("2 Kinder angelegt");
+  const k = await page.evaluate(() => S.kinder.map((x) => [x.vorname, x.nachname || "", x.geburt || "", x.jgst, x.klasse, x.pronomen]));
+  expect(k).toHaveLength(3);
+  expect(k[1]).toEqual(["Tim", "", "2018-11-17", 2, "2a", "er"]);
+  expect(k[2][0]).toBe("<img src=x>");
+  expect(k[2][2]).toBe("2020-01-01");
+  expect(k[2][3]).toBe(1);
+  // Datumsformate
+  expect(await page.evaluate(() => [klDatum("2019-5-3"), klDatum("31.02.2019"), klDatum("x")])).toEqual(["2019-05-03", "", ""]);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
