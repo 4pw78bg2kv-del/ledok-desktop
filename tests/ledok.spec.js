@@ -186,6 +186,22 @@ test("Elterngespräch: Protokoll, Vereinbarungen auf Heute und in den Förderpla
   expect(g.vereinb[0].bis).toBe("");
 });
 
+test("Datenschutz-Steckbrief: ohne Schülerdaten, mit Fachlehrkräften und Schutzangaben", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => { S.meta.schule = "GS Musterstadt"; S.meta.fachlehrer.push({ id: "fl1", name: "Frau <i>Test</i>", faecher: ["Sport"], asv: false, namen: false, kinder: [], alle: true }); });
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await page.click('[data-act="printSteckbrief"]');
+  const vorschau = page.locator("#dlg");
+  await expect(vorschau).toContainText("Datenschutz-Steckbrief LeDoK");
+  await expect(vorschau).toContainText("GS Musterstadt");
+  await expect(vorschau).toContainText("Frau <i>Test</i> (Sport, nur Kürzel)");
+  await expect(vorschau).toContainText("AES-256-GCM");
+  const html = await page.evaluate(() => steckbriefSeite());
+  const namen = await page.evaluate(() => S.kinder.map((k) => k.vorname).filter(Boolean));
+  for (const n of namen) expect(html).not.toContain(n);
+  expect(html).not.toMatch(/undefined|NaN/);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');

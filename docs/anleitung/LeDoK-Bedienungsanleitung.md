@@ -718,6 +718,12 @@ Die Sicherung „vor-loeschen“ holst du mit dem bisherigen Passwort über **Si
 
 Unter **Einstellungen → Daten & Sicherheit → Daten prüfen** sucht LeDoK nach Resten, die zu keinem Kind oder Thema mehr gehören, etwa nach dem Löschen eines Kindes in einer älteren Version oder nach einem Import. Gezählt werden Bewertungen zu Kindern oder Themen, die es nicht mehr gibt, sowie Notizen, Berichte und LEG-Texte, Förderpläne und Fehltage ohne Kind. Ist alles in Ordnung, sagt LeDoK das. Sonst zeigt es die Zahlen und bietet **Aufräumen** an; vorher legt es automatisch eine Sicherung an. Bewertungen mit einem Datum in der Zukunft werden nur gemeldet, nicht gelöscht. Prüfe sie unter **Kind**.
 
+### Datenschutz-Steckbrief
+
+Unter **Einstellungen → Daten & Sicherheit → Datenschutz-Steckbrief** druckst du eine Übersicht für Schulleitung und Datenschutzbeauftragte. LeDoK füllt sie aus deinen Einstellungen aus: Zweck, betroffene Personen, Datenarten, Speicherort, Verschlüsselung, Netzwerk, Zugriffsschutz, Schulschlüssel und Hersteller-Support, Empfänger (deine Fachlehrkräfte mit ihren Fächern), Sicherungen und Löschung. Schülerdaten stehen nicht darin. Die Schule ergänzt ihre eigenen Angaben, etwa die Verantwortlichen, und kann den Steckbrief als Grundlage für ihr Verzeichnis der Verarbeitungstätigkeiten nutzen.
+
+![Der Datenschutz-Steckbrief in der Druckvorschau](bilder/steckbrief.jpg){width="15.0cm"}
+
 ### CSV-Export und -Import
 
 Unter **Daten & Sicherheit** kannst du alle Bewertungen und Freitexte der Klasse als Tabelle herunterladen, nur mit Kürzeln und ohne Namen. Die Datei ist **unverschlüsselt**: Speichere sie nur auf dem verschlüsselten Gerät und lösche sie nach Gebrauch. Beim Import entscheidest du für jedes Kürzel, ob ein neues Kind angelegt oder ein bestehendes ergänzt wird. Der Import von Klassenlisten aus anderen Programmen ist geplant, aber noch nicht enthalten.
