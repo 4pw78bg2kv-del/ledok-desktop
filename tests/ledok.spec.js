@@ -202,6 +202,218 @@ test("Datenschutz-Steckbrief: ohne Schülerdaten, mit Fachlehrkräften und Schut
   expect(html).not.toMatch(/undefined|NaN/);
 });
 
+test("Zeugnis-Assistent: Schritte, offene Berichte und Karte im 2. Halbjahr", async ({ page }) => {
+  await neueKlasse(page);
+  const r = await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27"; S.meta.halbjahr = 2;
+    const x = [zeugnisEnde(), zeugnisAktiv("2027-07-01"), zeugnisAktiv("2027-04-20")];
+    S.meta.halbjahr = 1; x.push(zeugnisAktiv("2027-01-20")); S.meta.halbjahr = 2; render();
+    return x;
+  });
+  expect(r).toEqual(["2027-07-30", true, false, false]);
+  await page.click('nav.tabs [data-v="export"]');
+  await page.click('[data-act="tab"][data-v="zeugnis"]');
+  await expect(page.locator(".sjstep")).toHaveCount(8);
+  await expect(page.locator(".sjstep").nth(2)).toContainText("0 von");
+  // ein Kind ohne überarbeiteten Bericht öffnet den Bericht
+  await page.locator('[data-act="goBericht"]').first().click();
+  expect(await page.evaluate(() => [UI.tab, UI.expTab])).toEqual(["kind", "bericht"]);
+  await page.evaluate(() => { UI.tab = "zeugnis"; render(); });
+  await page.locator('[data-chg="zeugnisCheck"][data-v="asv"]').check();
+  expect(await page.evaluate(() => S.meta.zeugnisCheck["2026/27-2"].asv)).toBe(true);
+  expect(await page.evaluate(() => zeugnisCard("2027-07-01"))).toContain("Berichten überarbeitet");
+});
+
+test("Erste Schritte: Karte für neue Klassen, haken sich selbst ab und lässt sich ausblenden", async ({ page }) => {
+  await neueKlasse(page, { demo: false });
+  await page.evaluate(() => { S.kinder.push({ id: "S01", vorname: "", jgst: 1, gruppe: "" }); render(); });
+  const karte = page.locator("#einstiegHeute");
+  await expect(karte).toContainText("Erste Schritte");
+  await expect(karte).toContainText("0 von 6");
+  await page.click('[data-act="jgstOk"]');
+  await expect(karte).toContainText("1 von 6");
+  await page.evaluate(() => { S.kinder[0].gruppe = "A"; render(); });
+  await expect(karte).toContainText("2 von 6");
+  await page.click('[data-act="einstiegAus"]');
+  await expect(karte).toHaveCount(0);
+  expect(await page.evaluate(() => ansichtAn("karte:einstieg"))).toBe(false);
+});
+
+test("Aufbewahrung: früheres Schuljahr löschen und Kopie prüfen", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27";
+    const k = S.kinder[0].id, c = S.eintraege[0].c;
+    S.eintraege.push({ t: Date.now(), d: "2025-10-10", k, c, w: 5, q: "b" });
+    S.notizen.push({ id: "nalt", k, ts: "2025-10-11T10:00:00.000Z", kat: "Allgemein", text: "alt" });
+    S.texte[k + "|2025/26|2"] = { bericht: "alter Bericht" };
+    render();
+  });
+  await page.click('[data-act="tab"][data-v="daten"]');
+  const karte = page.locator("#aufbCard");
+  await expect(karte).toContainText("2025/26");
+  await expect(karte).toContainText("1 Bewertung · 1 Notiz · 1 Text");
+  const vorher = await page.evaluate(() => S.eintraege.length);
+  await page.click('[data-act="sjLoeschen"][data-v="2025/26"]');
+  await page.fill("#msgTipp", "LÖSCHEN");
+  await page.click("#msgJa");
+  await expect(karte).toContainText("Keine Daten aus früheren Schuljahren");
+  const nachher = await page.evaluate(() => [S.eintraege.length, S.notizen.some((n) => n.id === "nalt"), Object.keys(S.texte).some((x) => x.includes("2025/26"))]);
+  expect(nachher).toEqual([vorher - 1, false, false]);
+  // Kopie prüfen: eigene Kopie herunterladen und zur Probe öffnen
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click('[data-act="backup"]')]);
+  const datei = await dl.path();
+  const [wahl] = await Promise.all([page.waitForEvent("filechooser"), page.click('[data-act="kopiePruefen"]')]);
+  await wahl.setFiles(datei);
+  await page.fill("#pfpw", PW);
+  await page.click('#pf button[type="submit"]');
+  await expect(page.locator("#dlgMsg")).toContainText("lässt sich wiederherstellen", { timeout: 30000 });
+  expect(await page.evaluate(() => !!S.meta.kopieGeprueft)).toBe(true);
+});
+
+test("Auskunft, Geburtstage und Hausaufgabenblatt", async ({ page }) => {
+  await neueKlasse(page);
+  // Auskunft: alle Daten eines Kindes, nichts von anderen Kindern
+  const r = await page.evaluate(() => {
+    const k = S.kinder[0], k2 = S.kinder[1];
+    S.notizen.push({ id: "nx", k: k2.id, ts: new Date().toISOString(), kat: "Allgemein", text: "NUR-FUER-K2" });
+    S.notizen.push({ id: "ny", k: k.id, ts: new Date().toISOString(), kat: "Allgemein", text: "<b>fett</b>" });
+    const html = auskunftSeite(k);
+    return { html, n: S.eintraege.filter((e) => e.k === k.id).length };
+  });
+  expect(r.html).toContain(`Bewertungen (${r.n})`);
+  expect(r.html).not.toContain("NUR-FUER-K2");
+  expect(r.html).toContain("&lt;b&gt;fett");
+  expect(r.html).not.toMatch(/undefined|NaN/);
+  await page.evaluate(() => { UI.kind = S.kinder[0].id; UI.tab = "kind"; render(); });
+  await page.click('[data-act="printAuskunft"]');
+  await expect(page.locator("#dlg")).toContainText("Auskunft über gespeicherte Daten");
+  await page.keyboard.press("Escape");
+  // Geburtstage: heute und in drei Tagen, 29. Februar im Nicht-Schaltjahr am 28.
+  const g = await page.evaluate(() => {
+    S.kinder[0].geburt = "2019-03-05"; S.kinder[1].geburt = "2018-03-08"; S.kinder[2].geburt = "2020-02-29";
+    return [geburtstage("2027-03-05").map((x) => [x.k.id, x.d, x.alter]), geburtstage("2027-02-28").map((x) => x.d)];
+  });
+  expect(g[0][0][1]).toBe("2027-03-05");
+  expect(g[0][0][2]).toBe(8);
+  expect(g[0].map((x) => x[1])).toContain("2027-03-08");
+  expect(g[1]).toContain("2027-02-28");
+  // Hausaufgaben der Woche
+  const ha = await page.evaluate(() => {
+    S.klassenbuch.push({ id: "kbx", d: "2027-03-01", std: 1, fach: "Deutsch", thema: "", ha: "Lesebuch S. 12", n: "", lz: [] });
+    return kbHausaufgabenSeite("2027-03-01");
+  });
+  expect(ha).toContain("Lesebuch S. 12");
+  expect(ha).toContain("Montag");
+});
+
+test("Klassenliste einlesen: aus Excel eingefügt, Spalten erkannt, Doppelte übersprungen", async ({ page }) => {
+  await neueKlasse(page, { demo: false });
+  await page.evaluate(() => { S.kinder.push({ id: "S01", vorname: "Lena", nachname: "Muster", jgst: 1, gruppe: "A", pronomen: "", klasse: "", faecherNur: [] }); render(); });
+  await page.click('[data-act="tab"][data-v="klasse"]');
+  if (await page.locator("#klPw, .klasse-sperre input[type=password]").count()) await page.locator("#klPw, .klasse-sperre input[type=password]").first().fill(PW);
+  await page.evaluate(() => klasseImportDialog());
+  await page.fill("#klText", "Rufname\tFamilienname\tGeburtsdatum\tJgst.\tKlasse\tGeschlecht\nLena\tMuster\t03.05.2019\t2\t2a\tw\nTim\tBeispiel\t17.11.2018\t2\t2a\tm\n<img src=x>\tX\t1.1.20\t9\t\t");
+  await page.click('#klf button[type="submit"]');
+  await expect(page.locator("#klv")).toContainText("Überschrift erkannt");
+  await expect(page.locator("#klv")).toContainText("schon vorhanden");
+  await page.check("#klGeb");
+  await page.click('#klv button[type="submit"]');
+  await expect(page.locator("#dlgMsg")).toContainText("2 Kinder angelegt");
+  const k = await page.evaluate(() => S.kinder.map((x) => [x.vorname, x.nachname || "", x.geburt || "", x.jgst, x.klasse, x.pronomen]));
+  expect(k).toHaveLength(3);
+  expect(k[1]).toEqual(["Tim", "", "2018-11-17", 2, "2a", "er"]);
+  expect(k[2][0]).toBe("<img src=x>");
+  expect(k[2][2]).toBe("2020-01-01");
+  expect(k[2][3]).toBe(1);
+  // Datumsformate
+  expect(await page.evaluate(() => [klDatum("2019-5-3"), klDatum("31.02.2019"), klDatum("x")])).toEqual(["2019-05-03", "", ""]);
+});
+
+test("Papierkorb: Kind, Notiz und Probe zurückholen, nach 30 Tagen weg", async ({ page }) => {
+  await neueKlasse(page);
+  const vorher = await page.evaluate(() => { const k = S.kinder[0]; return { id: k.id, n: S.eintraege.filter((e) => e.k === k.id).length, kinder: S.kinder.length }; });
+  await page.evaluate((id) => { UI.tab = "einst"; UI.einst = "klasse"; UI.klasseOffen = true; render(); }, vorher.id);
+  await page.click(`[data-act="delKid"][data-v="${vorher.id}"]`);
+  await page.click("#msgJa");
+  await expect.poll(() => page.evaluate(() => S.kinder.length)).toBe(vorher.kinder - 1);
+  await page.click('[data-act="tab"][data-v="daten"]');
+  await expect(page.locator("#pkCard")).toContainText("Kind:");
+  await page.locator('#pkCard [data-act="pkZurueck"]').first().click();
+  const nachher = await page.evaluate((id) => ({ da: !!kidById(id), n: S.eintraege.filter((e) => e.k === id).length, pk: S.papierkorb.length }), vorher.id);
+  expect(nachher).toEqual({ da: true, n: vorher.n, pk: 0 });
+  // Notiz
+  await page.evaluate(() => { const n = S.notizen[0]; inPapierkorb("notiz", "x", { notiz: n }); S.notizen = S.notizen.filter((x) => x !== n); render(); });
+  const nn = await page.evaluate(() => S.notizen.length);
+  await page.locator('#pkCard [data-act="pkZurueck"]').first().click();
+  expect(await page.evaluate(() => S.notizen.length)).toBe(nn + 1);
+  // Bereinigung: alte und kaputte Einträge fallen weg
+  const r = await page.evaluate(() => papierkorbBereinigen([
+    { id: "a1", art: "notiz", ts: new Date(Date.now() - 31 * 864e5).toISOString(), titel: "alt", d: { notiz: S.notizen[0] } },
+    { id: "a2", art: "boese", ts: new Date().toISOString(), d: {} },
+    { id: "a3", art: "kind", ts: new Date().toISOString(), titel: "t", d: { kind: { id: "<x>" } } },
+    { id: "a4", art: "notiz", ts: new Date().toISOString(), titel: "neu", d: { notiz: S.notizen[0] } }]).map((x) => x.titel));
+  expect(r).toEqual(["neu"]);
+});
+
+test("Notenbuch: Noten eintragen, Gewichtung, Probennoten und Übertritt", async ({ page }) => {
+  await neueKlasse(page);
+  const ids = await page.evaluate(() => { const K = S.kinder.filter((k) => !k.faecherNur.length).slice(0, 3); K.forEach((k) => { k.jgst = 4; k.klasse = ""; }); save(); return K.map((k) => k.id); });
+  const [a, b, c] = ids;
+  await page.click('nav.tabs [data-v="erfassen"]');
+  await page.click('[data-act="mode"][data-v="noten"]');
+  await page.click('[data-act="nFach"][data-v="Deutsch"]');
+  // schriftliche Note mit falscher Eingabe
+  await page.click('[data-act="nNeu"][data-v="s"]');
+  await page.fill("#nT", "Probe Wortarten");
+  await page.fill(`.nW[data-k="${a}"]`, "2");
+  await page.fill(`.nW[data-k="${b}"]`, "3");
+  await page.fill(`.nW[data-k="${c}"]`, "7");
+  await page.click('[data-act="nSpeichern"]');
+  await expect(page.locator("#dlgMsg")).toContainText("1 bis 6");
+  await page.keyboard.press("Escape");
+  await page.fill(`.nW[data-k="${c}"]`, "3");
+  await page.click('[data-act="nSpeichern"]');
+  // mündliche Note
+  await page.click('[data-act="nNeu"][data-v="m"]');
+  await page.fill(`.nW[data-k="${a}"]`, "1");
+  await page.click('[data-act="nSpeichern"]');
+  await expect(page.locator("#notenbuch table")).toContainText("Probe Wortarten");
+  expect(await page.evaluate((k) => +notenSchnitt(k, "Deutsch").ges.toFixed(3), a)).toBe(1.667);
+  // Gewichtung 1 : 1 → genau 1,5, Grenzfall
+  await page.fill('[data-chg="nGewicht"][data-f="Deutsch"]', "1");
+  await page.locator('[data-chg="nGewicht"][data-f="Deutsch"]').dispatchEvent("change");
+  expect(await page.evaluate((k) => notenVorschlag(k, "Deutsch"), a)).toMatchObject({ note: 2, grenz: true });
+  await page.fill(`.nFest[data-k="${a}"]`, "1");
+  await page.locator(`.nFest[data-k="${a}"]`).dispatchEvent("change");
+  expect(await page.evaluate((k) => S.noten.fest[k].Deutsch, a)).toBe(1);
+  // Probennoten über den Notenschlüssel
+  const pid = await page.evaluate(([a, b, c]) => {
+    const r = S.raster.find((x) => x.fach === "Mathematik");
+    const p = { id: "ptest", name: "Probe Zahlenraum", datum: today(), fach: "Mathematik", jg: "alle", art: "prozent", items: [{ c: r.id }], werte: { [a]: { [r.id]: 100 }, [b]: { [r.id]: 85 }, [c]: { [r.id]: 50 } }, fehlt: {} };
+    S.proben.push(p); UI.mode = "lzk"; UI.pAnsicht = "auswertung"; UI.pSel = p.id; render(); return p.id;
+  }, ids);
+  await expect(page.locator("#probeNoten")).toContainText("Notenspiegel");
+  await page.click(`[data-act="pNoten"][data-v="${pid}"]`);
+  await page.click(`[data-act="pNoten"][data-v="${pid}"]`);
+  const m = await page.evaluate(() => S.noten.reihen.filter((r) => r.p === "ptest").map((r) => r.w));
+  expect(m).toEqual([{ [a]: 1, [b]: 2, [c]: 4 }]);
+  // Übertritt: Deutsch a=1 (fest), b=3, c=3 · Mathe 1/2/4 · HSU je 2
+  await page.evaluate((ids) => { S.noten.reihen.push({ id: "nhsu", fach: "HSU", art: "s", d: today(), t: "HSU", p: "", w: Object.fromEntries(ids.map((k) => [k, 2])) }); }, ids);
+  await page.click('[data-act="nZeig"]');
+  await page.click('[data-act="nAnsicht"][data-v="uebertritt"]');
+  const zeilen = page.locator("#notenbuch tr");
+  await expect(zeilen.filter({ hasText: "1,33" })).toContainText("Gymnasium");
+  await expect(zeilen.filter({ hasText: "2,33" })).toContainText("Gymnasium");
+  await expect(zeilen.filter({ hasText: c })).toContainText("3,00");
+  await expect(zeilen.filter({ hasText: c })).toContainText("Mittelschule");
+  // Kind löschen nimmt seine Noten mit, Bereinigung verwirft Unsinn
+  const rest = await page.evaluate((k) => { kindLoeschen(k); return S.noten.reihen.some((r) => r.w[k] != null); }, c);
+  expect(rest).toBe(false);
+  const ber = await page.evaluate(() => notenBereinigen({ reihen: [{ id: "x1", fach: "Deutsch", art: "m", d: "2026-10-01", t: "ok", w: { S01: "2,5", S02: 9, "<b>": 1 } }, { id: "<x>", fach: "D", w: {} }], fest: { S01: { Deutsch: 2.5, Mathematik: 3 } } }));
+  expect(ber).toEqual({ reihen: [{ id: "x1", fach: "Deutsch", art: "m", d: "2026-10-01", t: "ok", p: "", w: { S01: 2.5 } }], fest: { S01: { Mathematik: 3 } } });
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
@@ -292,7 +504,7 @@ test("Ansicht: Reiter, Erfassen-Arten, Listen und Karten aus- und wieder einblen
   expect(await page.evaluate(() => sucheQuellen().some((q) => q.art === "Bereich" && q.text === "Klassenbuch"))).toBe(false);
   await expect(page.locator('[data-chg="ansichtSw"][data-v="karte:klassenbuch"]').locator("xpath=..")).toContainText("ausgeblendet, weil");
   // Erfassen: Probe ausblenden, die letzte Art bleibt immer sichtbar.
-  for (const m of ["fokus", "asv", "lzk", "app"]) await sw("mode:" + m).uncheck();
+  for (const m of ["fokus", "asv", "lzk", "noten", "app"]) await sw("mode:" + m).uncheck();
   await expect(sw("mode:beob")).toBeDisabled();
   // Listen: Klassenkasse ausblenden; sind alle Bereiche weg, verschwindet der Reiter.
   await sw("liste:kasse").uncheck();

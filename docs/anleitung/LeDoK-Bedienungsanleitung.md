@@ -89,6 +89,10 @@ Beim allerersten Start klickst du auf **Neue Klasse anlegen …**. Es öffnet si
 5.  **Beispielklasse** (optional): Mit dem Häkchen „Mit Beispielklasse starten“ bekommst du eine ausgedachte Klasse zum Ausprobieren. Solange sie da ist, zeigt ein gelbes Band oben „Beispielklasse – nur zum Ausprobieren“. Mit **Beispiel entfernen und eigene Klasse anlegen** löschst du sie mit einem Klick. Trag in die Beispielklasse nie echte Kinder ein.
 6.  **Starten** klicken. LeDoK verschlüsselt und öffnet sich.
 
+Danach zeigt **Heute** die Karte **Erste Schritte** mit sechs Punkten: Kinder anlegen und Jahrgangsstufen prüfen, Schulschlüssel einlesen, Stundenplan eintragen, Fokustage verteilen, erste Beobachtung erfassen und erste Sicherungskopie. LeDoK hakt jeden Punkt selbst ab, sobald er erledigt ist; bei den Jahrgangsstufen bestätigst du mit **Stimmt so**. Sind alle Punkte erledigt, verschwindet die Karte. Mit **ausblenden** blendest du sie vorher aus; unter Einstellungen → Ansicht holst du sie zurück. Mit der Beispielklasse erscheint die Karte nicht.
+
+![Die Karte „Erste Schritte“](bilder/erste-schritte.jpg){width="8.0cm"}
+
 ### Jeden Tag: Öffnen, arbeiten, beenden
 
 ![Startbildschirm](bilder/startbildschirm.jpg){width="15.0cm"}
@@ -188,6 +192,7 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 **Lernstand im Blick**
 
 -   **LEG-Phase:** erscheint im 1. Halbjahr ab sieben Wochen vor den Frühjahrsferien und führt zum Assistenten für die Lernentwicklungsgespräche (siehe Sammelexport).
+-   **Zeugnisse:** erscheint im 2. Halbjahr ab sechs Wochen vor dem letzten Schultag und führt zum Zeugnis-Assistenten.
 -   **Vereinbarungen:** Vereinbarungen aus Elterngesprächen, die in den nächsten sieben Tagen fällig oder schon überfällig sind. Mit dem Kästchen hakst du sie ab.
 -   **Größte Schwierigkeiten:** Kinder, die bei aktuellen Themen mehr als 1 Punkt unter der Erwartung liegen. Zuerst stehen die vier Kinder mit dem größten Abstand, mehr anzeigen zeigt bis zu acht. Wie wird das berechnet? klappt die Erklärung auf, ebenso bei Fallender Trend.
 -   **Fallender Trend:** Kinder, deren Stand in einem Fach im Schuljahr deutlich gesunken ist.
@@ -196,6 +201,7 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 
 **Organisation**
 
+-   **Geburtstage:** Kinder, die in den nächsten sieben Tagen Geburtstag haben, mit dem neuen Alter; heute mit 🎂. Dafür muss in der Klassenliste das Geburtsdatum eingetragen sein. Wer am 29. Februar geboren ist, erscheint in anderen Jahren am 28. Februar.
 -   **Ferien:** wie viele Schultage es noch bis zu den nächsten Ferien sind, dazu Feiertage und unterrichtsfreie Tage im nächsten Monat, zum Beispiel der Buß- und Bettag. In den Ferien und an Feiertagen steht dort „Heute ist schulfrei“ mit dem nächsten Schultag. **Kalender** öffnet Einstellungen → Ferien & Feiertage (Kapitel 5.9).
 -   **Dienste:** wer in dieser Runde Tafeldienst, Austeildienst usw. hat. Fehlt ein Kind, steht daneben eine Vertretung. **Plan** öffnet Listen → Dienste (Kapitel 5.7).
 -   **Offene Listen:** Sammellisten, bei denen noch Geld, ein Zettel oder eine Unterschrift fehlt. Ein Klick öffnet die Liste.
@@ -207,7 +213,7 @@ An schulfreien Tagen, also in den Ferien, an Feiertagen, am Buß- und Bettag und
 
 ### 5.3 Erfassen
 
-Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du einen von fünf Modi und rechts das Datum.
+Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du einen von sechs Modi und rechts das Datum.
 
 ![Erfassen im Modus „Beobachtung“](bilder/erfassen-im-modus-beobachtung.jpg){width="15.0cm"}
 
@@ -220,6 +226,18 @@ Im Reiter **Erfassen** bewertest du, im Unterricht oder danach. Oben wählst du 
 **Fokuswoche.** Wie der Fokustag, aber jede Wochentagsgruppe ist nur alle fünf Wochen dran. Ein Wert gilt für die ganze Woche. Voreingestellt für das Arbeits- und Sozialverhalten (ASV).
 
 **Probe.** 1. Fach wählen, 2. Kompetenzen wählen, 3. Punkte oder Prozent je Kind eintragen. LeDoK rechnet linear um: 0 % = 1, 50 % = 5, 100 % = 9. Fehlende Kinder markierst du als „fehlt“.
+
+In der Auswertung einer Probe steht unten die Karte **Probennoten**. Dort legst du den Notenschlüssel fest: ab wie viel Prozent es die Note 1 bis 5 gibt, darunter eine 6. Voreingestellt sind 95, 80, 60, 40 und 20 %; was du änderst, merkt sich LeDoK für die nächste Probe. Darunter siehst du den Notenspiegel. Mit **Noten ins Notenbuch übernehmen** landen die Noten der Kinder ab Jahrgangsstufe 2 als schriftliche Note im Notenbuch. Änderst du die Probe später, übernimmst du die Noten mit **Noten im Notenbuch aktualisieren** neu.
+
+**Notenbuch.** Hier führst du ab Jahrgangsstufe 2 die Noten je Fach. Mit **＋ Schriftliche Note** oder **＋ Mündliche Note** trägst du eine Note für die ganze Klasse ein: Bezeichnung, Datum, dann je Kind eine Note von 1 bis 6, auch Zwischenwerte wie 2,5. Enter springt zum nächsten Kind, leere Felder zählen nicht. Ein Klick auf den Spaltenkopf öffnet eine Spalte wieder zum Bearbeiten oder Löschen.
+
+Je Kind zeigt LeDoK den Durchschnitt der schriftlichen und der mündlichen Noten und daraus den Gesamtwert. Voreingestellt zählen schriftliche Noten doppelt (Gewichtung 2 : 1). Die Gewichtung stellst du je Fach oben rechts um, zum Beispiel auf 1 : 1 für Sport. In der Spalte **Zeugnisnote** steht grau der gerundete Gesamtwert als Vorschlag. Trägst du selbst eine Note ein, gilt deine. ⚖ markiert einen Gesamtwert von genau ,5: Da entscheidest du. **Drucken** gibt das Notenbuch des Fachs aus. Beim Schuljahreswechsel beginnt das Notenbuch leer.
+
+![Das Notenbuch für Deutsch](bilder/notenbuch.jpg){width="15.0cm"}
+
+Hast du Kinder in Jahrgangsstufe 4, gibt es zusätzlich die Ansicht **Übertritt Jgst. 4**. Sie zeigt je Kind die Noten in Deutsch, Mathematik und HSU (deine festgelegte Zeugnisnote oder den Vorschlag, in Klammern den genauen Schnitt) und daraus die Gesamtdurchschnittsnote fürs Übertrittszeugnis. Bis 2,33 ist der Übertritt an Gymnasium, Realschule oder Mittelschule möglich, bis 2,66 an Realschule oder Mittelschule. Das ist eine Rechenhilfe für die Zeit bis zum Übertrittszeugnis Anfang Mai. Maßgeblich sind die Noten, die du dort einträgst.
+
+![Die Übertrittsübersicht](bilder/uebertritt.jpg){width="15.0cm"}
 
 **Lern-App.** Hier überträgst du Ergebnisse aus einer Lern-App wie ANTON, die die Kinder in der Schule nutzen. Trage oben den Namen der App ein (LeDoK merkt ihn sich) und auf Wunsch die Übung. Dann gibst du je Kind entweder den Prozentwert ein, den die App zeigt, und drückst Enter, oder du klickst gleich einen Wert von 1 bis 9. LeDoK rechnet Prozent wie bei der Probe um und springt zum nächsten Kind. Hier stehen alle Themen des Fachs, auch solche, die sonst am Fokustag dran sind.
 
@@ -278,6 +296,7 @@ Im Reiter **Kind** siehst du alles zu einem Kind. Mit ‹ und › oder der Auswa
 ![Ein Elterngespräch festhalten](bilder/elterngespraech.jpg){width="15.0cm"}
 
 -   **Übergabe** (nur Klassenlehrkraft): ein einzelnes Kind als verschlüsselte Datei an eine andere Klasse weitergeben, z. B. bei einem Klassenwechsel.
+-   **Auskunft für Eltern** (im Bereich Übergabe): druckt alle zu einem Kind gespeicherten Daten auf einer Seite: Stammdaten, alle Bewertungen mit Datum, Kompetenz und Quelle, Notizen und Elterngespräche, Berichte und LEG-Termine, Förderplan, Fehltage und Sammellisten. So beantwortest du eine Anfrage der Eltern nach Art. 15 DSGVO, ohne die Daten zusammensuchen zu müssen.
 -   **Bericht / Zeugnistext:** ein Entwurf aus den Textbausteinen. Du überarbeitest ihn direkt im Feld; LeDoK speichert beim Tippen. **Neu erzeugen** verwirft deine Überarbeitung.
 -   **LEG-Bogen:** Stärken, Übungsfelder, Fachstand, Ziele und Vereinbarung prüfen und anpassen. Beim Drucken fragt LeDoK Nachname und Geburtsdatum für den Kopf ab; du entscheidest, ob sie verschlüsselt gespeichert werden.
 -   **Förderplan:** Ausgangslage, Ziele, Maßnahmen und Stand der Überprüfung für ein Kind, siehe unten.
@@ -345,6 +364,10 @@ Der **Sammelexport** erzeugt Druckseiten für alle Kinder auf einmal. Vor jedem 
 Ab sieben Wochen vor den Frühjahrsferien zeigt **Heute** im 1. Halbjahr die Karte **LEG-Phase** mit den verbleibenden Schultagen, den vergebenen Terminen und geführten Gesprächen. Sie führt ebenfalls zum Assistenten und lässt sich unter Einstellungen → Ansicht ausblenden.
 
 ![Die Karte „LEG-Phase“ auf Heute](bilder/legphase-heute.png){width="8.0cm"}
+
+**Zeugnisse (Assistent).** Mit **Assistent öffnen** bei „Zeugnisse“ führt dich LeDoK in acht Schritten zu den Zeugnisunterlagen des Halbjahres: Datenlage prüfen, Rückmeldungen der Fachlehrkräfte einlesen, **Berichte überarbeiten** (LeDoK nennt alle Kinder, deren Bericht du noch nicht überarbeitet hast; ein Klick öffnet den Bericht), Bemerkungen zum Arbeits- und Sozialverhalten drucken, Fehltage übertragen, Notenvorschläge prüfen (ab Jahrgangsstufe 2), Berichte drucken und eine Sicherungskopie anlegen. Im 2. Halbjahr zeigt **Heute** ab sechs Wochen vor dem letzten Schultag die Karte **Zeugnisse**.
+
+![Der Assistent „Zeugnisse“](bilder/zeugnis.jpg){width="15.0cm"}
 
 ### 5.7 Listen
 
@@ -490,6 +513,7 @@ An schulfreien Tagen steht neben dem Datum, warum frei ist, zum Beispiel „Herb
 -   **＋ Bemerkung** gilt für den ganzen Tag, z. B. „Wandertag“ oder „Unterrichtsausfall“. Sie steht über den Stunden des Tages.
 -   Kinder, die an einem Tag gefehlt haben, stehen neben dem Datum. Ein Klick ändert den Fehltag (Kapitel 5.7).
 -   **Woche drucken** ergibt die Klassenbuchseite mit allen Stunden, Lernzielen, Hausaufgaben, Bemerkungen und Fehlenden, dazu Zeilen für deine Unterschrift und die Kenntnisnahme der Schulleitung.
+-   **Hausaufgaben drucken** gibt nur die Hausaufgaben der Woche aus, Tag für Tag mit Fach und einem Kästchen zum Abhaken, ohne Schülernamen. Das Blatt eignet sich für Eltern oder die Hausaufgabenbetreuung.
 
 **Lernziele verknüpfen.** Unter dem Text des Eintrags stehen die Lernziele des Fachs als Baum: Lernbereich, Kompetenz, Kompetenzerwartung. Ein Klick wählt ein Lernziel, ein zweiter oder das ✕ am Kärtchen entfernt es. Je Stunde sind bis zu 12 Lernziele möglich.
 
@@ -525,6 +549,10 @@ Auf **Heute** zeigt die Karte **Klassenbuch** die Stunden des Tages und wie viel
 Der Bereich, in dem du gerade bist, ist farbig markiert und zeigt darunter in einer Zeile, was du dort einstellst. Die Seitenleiste bleibt beim Scrollen stehen, so wechselst du auch von weit unten mit einem Klick, etwa vom Raster zu den Textbausteinen. Mit **← Zurück zum Erfassen** unter der Leiste geht es zurück. Auf schmalen Bildschirmen (Tablet, Handy) stehen die vier Gruppen nebeneinander über dem Inhalt. Mit der Schnellsuche (Strg+K) erreichst du jeden Bereich auch direkt.
 
 **Klasse.** Schule, Klasse, Lehrkraft, Schuljahr und die Klassenliste. Weil sie Klarnamen enthält, fragt LeDoK hier noch einmal nach deinem Passwort. Je Kind trägst du Kürzel, Vorname, Nachname, Geburtsdatum, Klasse (eigene oder Parallelklasse), Jahrgangsstufe, Fokustag, Fächer, Lernniveau und Pronomen ein. Mit **Mehrere auf einmal …** legst du viele Kinder schnell an, mit **Kind importieren …** übernimmst du eine Übergabedatei oder eine LeDoK-CSV. **Fokustage neu verteilen** verteilt alle Kinder gleichmäßig auf Montag bis Freitag.
+
+**Klassenliste einlesen …** übernimmt viele Kinder auf einmal aus einer Liste der Schulverwaltung. Du kopierst die Liste in Excel (mit Überschriftenzeile) und fügst sie ein, oder du wählst eine CSV-Datei, zum Beispiel den ASV-Export aus dem Sekretariat. LeDoK erkennt Spalten wie Rufname/Vorname, Familienname, Geburtsdatum, Jahrgangsstufe, Klasse und Geschlecht; über die Auswahlfelder ordnest du sie anders zu. In der Vorschau wählst du die Kinder aus. Kinder, die es schon gibt, sind markiert und nicht angehakt. Nachnamen und Geburtsdaten übernimmt LeDoK nur, wenn du das ankreuzt; aus dem Geschlecht schlägt es das Pronomen vor. Umlaute aus älteren Excel-Dateien werden richtig gelesen. Lösche die CSV-Datei danach, denn sie enthält Klarnamen unverschlüsselt.
+
+![Klassenliste einlesen: Spalten zuordnen und Kinder auswählen](bilder/klassenliste-einlesen.jpg){width="15.0cm"}
 
 **Fachlehrkräfte.** Siehe Kapitel 6.
 
@@ -714,6 +742,22 @@ Die Löschfunktionen für echte Daten legen vorher automatisch eine verschlüsse
 
 Die Sicherung „vor-loeschen“ holst du mit dem bisherigen Passwort über **Sicherungskopie laden** zurück. Sie bleibt höchstens 90 Tage liegen. Sollen die gelöschten Daten auch aus den Sicherungen sofort verschwinden, nutze danach **Ältere Sicherungen löschen …** (siehe oben). LeDoK weist nach dem Löschen von Kindern darauf hin.
 
+### Papierkorb
+
+Löschst du ein einzelnes Kind, eine Notiz oder eine Probe, landet sie zuerst im **Papierkorb** unter **Einstellungen → Daten & Sicherheit**. Dort holst du sie 30 Tage lang mit **Zurückholen** zurück, beim Kind samt Bewertungen, Notizen, Texten, Förderplan und Fehltagen. Ist das Kürzel inzwischen vergeben, bekommt das Kind ein neues. Einträge in Sammellisten, Diensten und im Klassenrat kommen nicht zurück. Nach 30 Tagen löscht LeDoK alles im Papierkorb endgültig; mit ✕ oder **Papierkorb leeren …** geht das sofort. Der Papierkorb ist wie alles andere verschlüsselt.
+
+![Der Papierkorb](bilder/papierkorb.jpg){width="12.0cm"}
+
+### Aufbewahrung: Daten früherer Schuljahre löschen
+
+Unter **Einstellungen → Daten & Sicherheit → Aufbewahrung** zeigt LeDoK für jedes frühere Schuljahr, wie viele Bewertungen, Notizen, Texte, Fehltage, Klassenbucheinträge und Proben noch gespeichert sind. Mit **Löschen …** entfernst du alle Daten eines Schuljahres, wenn die Aufbewahrungsfrist deiner Schule abgelaufen ist. Kinder, Raster und Einstellungen bleiben, das aktuelle Schuljahr ist nie betroffen. Zur Bestätigung tippst du „LÖSCHEN“ ein; vorher legt LeDoK eine Sicherung an.
+
+### Kopie prüfen
+
+Ob sich eine Sicherungskopie im Ernstfall öffnen lässt, prüfst du unter **Daten & Sicherheit → Aufbewahrung → Kopie prüfen …**. Du wählst die Datei und gibst das Passwort ein, mit dem sie erstellt wurde. LeDoK öffnet sie zur Probe und meldet Stand, Klasse, Schuljahr und die Zahl der Kinder und Bewertungen. An deinen Daten ändert sich dabei nichts. Prüfe so ab und zu die Kopie auf deinem USB-Stick, besonders nach einer Passwortänderung.
+
+![Aufbewahrung und Kopie prüfen](bilder/aufbewahrung.jpg){width="12.0cm"}
+
 ### Datenprüfung
 
 Unter **Einstellungen → Daten & Sicherheit → Daten prüfen** sucht LeDoK nach Resten, die zu keinem Kind oder Thema mehr gehören, etwa nach dem Löschen eines Kindes in einer älteren Version oder nach einem Import. Gezählt werden Bewertungen zu Kindern oder Themen, die es nicht mehr gibt, sowie Notizen, Berichte und LEG-Texte, Förderpläne und Fehltage ohne Kind. Ist alles in Ordnung, sagt LeDoK das. Sonst zeigt es die Zahlen und bietet **Aufräumen** an; vorher legt es automatisch eine Sicherung an. Bewertungen mit einem Datum in der Zukunft werden nur gemeldet, nicht gelöscht. Prüfe sie unter **Kind**.
@@ -849,12 +893,6 @@ Wenn etwas nicht funktioniert, erstellst du einen Problembericht: unten rechts *
 ### Hilfe in der App
 
 Die Taste **?** oder der Knopf **?** oben öffnet die eingebaute Kurzanleitung, und zwar gleich bei dem Kapitel, das zu der Seite passt, auf der du gerade bist: aus **Listen** heraus bei „Listen, Kasse, Fehltage & Klassenrat“, aus **Einstellungen → Daten & Sicherheit** bei „Datenschutz & Sicherung“. Mit **← zurück zu …** kehrst du auf diese Seite zurück. Die Kurzanleitung hat die Kapitel den Kapiteln „Ein Tag mit LeDoK“, Skala, Erfassen, Tastenkürzel, Auswerten, Berichte & LEG, Listen, Kasse, Fehltage, Klassenrat & Stundenplan, Klassenbuch, Schuljahresbeginn, Rollen, Datenschutz und „Wenn etwas nicht klappt“. Mit **Drucken** bekommst du sie auf Papier. Ab Version 1.1.1 lädst du dort mit „Bedienungsanleitung (Word)“ außerdem diese ausführliche Anleitung als Word-Datei herunter, immer in der Fassung, die zu deiner LeDoK-Version passt.
-
-### Demnächst
-
-Vorgeschlagen, aber noch nicht umgesetzt:
-
--   **Klassenliste aus anderen Programmen importieren:** eine CSV-Datei mit Vorname, Nachname, Geburtsdatum, Jahrgangsstufe und Klasse einlesen, z. B. aus der Schulverwaltung. Bis dahin legst du Kinder mit „Mehrere auf einmal …“ an.
 
 ## 10 · Häufige Fragen und Fehlerbehebung
 
