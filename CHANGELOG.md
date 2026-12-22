@@ -10,6 +10,8 @@ Neue Einträge kommen zuerst unter **Unveröffentlicht** und wandern beim Releas
 ## Unveröffentlicht
 
 **Neu**
+- **Aufbewahrung:** Unter **Einstellungen → Daten & Sicherheit** siehst du, welche Daten aus früheren Schuljahren noch gespeichert sind, und löschst ein ganzes Schuljahr mit einem Klick, wenn die Aufbewahrungsfrist abgelaufen ist. Das aktuelle Schuljahr bleibt immer erhalten.
+- **Kopie prüfen:** LeDoK öffnet eine Sicherungskopie zur Probe und meldet, ob sie sich wiederherstellen lässt. An deinen Daten ändert sich dabei nichts.
 - **Zeugnisse:** Ein Assistent im **Sammelexport** führt in acht Schritten zu den Zeugnisunterlagen: Datenlage, Rückmeldungen der Fachlehrkräfte, Berichte überarbeiten (mit allen Kindern, deren Bericht noch offen ist), Bemerkungen zum Arbeits- und Sozialverhalten, Fehltage, Notenvorschläge, Druck und Sicherung. Im 2. Halbjahr erinnert **Heute** ab sechs Wochen vor dem letzten Schultag mit der Karte **Zeugnisse**.
 - **Erste Schritte:** Eine neue Klasse zeigt auf **Heute** die Karte **Erste Schritte**: Kinder und Jahrgangsstufen, Schulschlüssel, Stundenplan, Fokustage, erste Beobachtung und erste Sicherung. Erledigtes hakt LeDoK selbst ab.
 - **Datenschutz-Steckbrief:** Unter **Einstellungen → Daten & Sicherheit** druckst du eine Seite für Schulleitung und Datenschutzbeauftragte: wozu LeDoK dient, welche Daten wo und wie geschützt liegen, wer etwas bekommt und wann gelöscht wird. LeDoK füllt sie aus deinen Einstellungen aus, Schülerdaten stehen nicht darin.

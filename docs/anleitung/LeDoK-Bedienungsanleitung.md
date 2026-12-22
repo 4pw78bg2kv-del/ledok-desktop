@@ -723,6 +723,16 @@ Die Löschfunktionen für echte Daten legen vorher automatisch eine verschlüsse
 
 Die Sicherung „vor-loeschen“ holst du mit dem bisherigen Passwort über **Sicherungskopie laden** zurück. Sie bleibt höchstens 90 Tage liegen. Sollen die gelöschten Daten auch aus den Sicherungen sofort verschwinden, nutze danach **Ältere Sicherungen löschen …** (siehe oben). LeDoK weist nach dem Löschen von Kindern darauf hin.
 
+### Aufbewahrung: Daten früherer Schuljahre löschen
+
+Unter **Einstellungen → Daten & Sicherheit → Aufbewahrung** zeigt LeDoK für jedes frühere Schuljahr, wie viele Bewertungen, Notizen, Texte, Fehltage, Klassenbucheinträge und Proben noch gespeichert sind. Mit **Löschen …** entfernst du alle Daten eines Schuljahres, wenn die Aufbewahrungsfrist deiner Schule abgelaufen ist. Kinder, Raster und Einstellungen bleiben, das aktuelle Schuljahr ist nie betroffen. Zur Bestätigung tippst du „LÖSCHEN“ ein; vorher legt LeDoK eine Sicherung an.
+
+### Kopie prüfen
+
+Ob sich eine Sicherungskopie im Ernstfall öffnen lässt, prüfst du unter **Daten & Sicherheit → Aufbewahrung → Kopie prüfen …**. Du wählst die Datei und gibst das Passwort ein, mit dem sie erstellt wurde. LeDoK öffnet sie zur Probe und meldet Stand, Klasse, Schuljahr und die Zahl der Kinder und Bewertungen. An deinen Daten ändert sich dabei nichts. Prüfe so ab und zu die Kopie auf deinem USB-Stick, besonders nach einer Passwortänderung.
+
+![Aufbewahrung und Kopie prüfen](bilder/aufbewahrung.jpg){width="12.0cm"}
+
 ### Datenprüfung
 
 Unter **Einstellungen → Daten & Sicherheit → Daten prüfen** sucht LeDoK nach Resten, die zu keinem Kind oder Thema mehr gehören, etwa nach dem Löschen eines Kindes in einer älteren Version oder nach einem Import. Gezählt werden Bewertungen zu Kindern oder Themen, die es nicht mehr gibt, sowie Notizen, Berichte und LEG-Texte, Förderpläne und Fehltage ohne Kind. Ist alles in Ordnung, sagt LeDoK das. Sonst zeigt es die Zahlen und bietet **Aufräumen** an; vorher legt es automatisch eine Sicherung an. Bewertungen mit einem Datum in der Zukunft werden nur gemeldet, nicht gelöscht. Prüfe sie unter **Kind**.

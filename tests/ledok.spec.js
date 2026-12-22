@@ -239,6 +239,38 @@ test("Erste Schritte: Karte für neue Klassen, haken sich selbst ab und lässt s
   expect(await page.evaluate(() => ansichtAn("karte:einstieg"))).toBe(false);
 });
 
+test("Aufbewahrung: früheres Schuljahr löschen und Kopie prüfen", async ({ page }) => {
+  await neueKlasse(page);
+  await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27";
+    const k = S.kinder[0].id, c = S.eintraege[0].c;
+    S.eintraege.push({ t: Date.now(), d: "2025-10-10", k, c, w: 5, q: "b" });
+    S.notizen.push({ id: "nalt", k, ts: "2025-10-11T10:00:00.000Z", kat: "Allgemein", text: "alt" });
+    S.texte[k + "|2025/26|2"] = { bericht: "alter Bericht" };
+    render();
+  });
+  await page.click('[data-act="tab"][data-v="daten"]');
+  const karte = page.locator("#aufbCard");
+  await expect(karte).toContainText("2025/26");
+  await expect(karte).toContainText("1 Bewertung · 1 Notiz · 1 Text");
+  const vorher = await page.evaluate(() => S.eintraege.length);
+  await page.click('[data-act="sjLoeschen"][data-v="2025/26"]');
+  await page.fill("#msgTipp", "LÖSCHEN");
+  await page.click("#msgJa");
+  await expect(karte).toContainText("Keine Daten aus früheren Schuljahren");
+  const nachher = await page.evaluate(() => [S.eintraege.length, S.notizen.some((n) => n.id === "nalt"), Object.keys(S.texte).some((x) => x.includes("2025/26"))]);
+  expect(nachher).toEqual([vorher - 1, false, false]);
+  // Kopie prüfen: eigene Kopie herunterladen und zur Probe öffnen
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click('[data-act="backup"]')]);
+  const datei = await dl.path();
+  const [wahl] = await Promise.all([page.waitForEvent("filechooser"), page.click('[data-act="kopiePruefen"]')]);
+  await wahl.setFiles(datei);
+  await page.fill("#pfpw", PW);
+  await page.click('#pf button[type="submit"]');
+  await expect(page.locator("#dlgMsg")).toContainText("lässt sich wiederherstellen", { timeout: 30000 });
+  expect(await page.evaluate(() => !!S.meta.kopieGeprueft)).toBe(true);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
