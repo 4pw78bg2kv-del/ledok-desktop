@@ -201,6 +201,7 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 
 **Organisation**
 
+-   **Geburtstage:** Kinder, die in den nächsten sieben Tagen Geburtstag haben, mit dem neuen Alter; heute mit 🎂. Dafür muss in der Klassenliste das Geburtsdatum eingetragen sein. Wer am 29. Februar geboren ist, erscheint in anderen Jahren am 28. Februar.
 -   **Ferien:** wie viele Schultage es noch bis zu den nächsten Ferien sind, dazu Feiertage und unterrichtsfreie Tage im nächsten Monat, zum Beispiel der Buß- und Bettag. In den Ferien und an Feiertagen steht dort „Heute ist schulfrei“ mit dem nächsten Schultag. **Kalender** öffnet Einstellungen → Ferien & Feiertage (Kapitel 5.9).
 -   **Dienste:** wer in dieser Runde Tafeldienst, Austeildienst usw. hat. Fehlt ein Kind, steht daneben eine Vertretung. **Plan** öffnet Listen → Dienste (Kapitel 5.7).
 -   **Offene Listen:** Sammellisten, bei denen noch Geld, ein Zettel oder eine Unterschrift fehlt. Ein Klick öffnet die Liste.
@@ -283,6 +284,7 @@ Im Reiter **Kind** siehst du alles zu einem Kind. Mit ‹ und › oder der Auswa
 ![Ein Elterngespräch festhalten](bilder/elterngespraech.jpg){width="15.0cm"}
 
 -   **Übergabe** (nur Klassenlehrkraft): ein einzelnes Kind als verschlüsselte Datei an eine andere Klasse weitergeben, z. B. bei einem Klassenwechsel.
+-   **Auskunft für Eltern** (im Bereich Übergabe): druckt alle zu einem Kind gespeicherten Daten auf einer Seite: Stammdaten, alle Bewertungen mit Datum, Kompetenz und Quelle, Notizen und Elterngespräche, Berichte und LEG-Termine, Förderplan, Fehltage und Sammellisten. So beantwortest du eine Anfrage der Eltern nach Art. 15 DSGVO, ohne die Daten zusammensuchen zu müssen.
 -   **Bericht / Zeugnistext:** ein Entwurf aus den Textbausteinen. Du überarbeitest ihn direkt im Feld; LeDoK speichert beim Tippen. **Neu erzeugen** verwirft deine Überarbeitung.
 -   **LEG-Bogen:** Stärken, Übungsfelder, Fachstand, Ziele und Vereinbarung prüfen und anpassen. Beim Drucken fragt LeDoK Nachname und Geburtsdatum für den Kopf ab; du entscheidest, ob sie verschlüsselt gespeichert werden.
 -   **Förderplan:** Ausgangslage, Ziele, Maßnahmen und Stand der Überprüfung für ein Kind, siehe unten.
@@ -499,6 +501,7 @@ An schulfreien Tagen steht neben dem Datum, warum frei ist, zum Beispiel „Herb
 -   **＋ Bemerkung** gilt für den ganzen Tag, z. B. „Wandertag“ oder „Unterrichtsausfall“. Sie steht über den Stunden des Tages.
 -   Kinder, die an einem Tag gefehlt haben, stehen neben dem Datum. Ein Klick ändert den Fehltag (Kapitel 5.7).
 -   **Woche drucken** ergibt die Klassenbuchseite mit allen Stunden, Lernzielen, Hausaufgaben, Bemerkungen und Fehlenden, dazu Zeilen für deine Unterschrift und die Kenntnisnahme der Schulleitung.
+-   **Hausaufgaben drucken** gibt nur die Hausaufgaben der Woche aus, Tag für Tag mit Fach und einem Kästchen zum Abhaken, ohne Schülernamen. Das Blatt eignet sich für Eltern oder die Hausaufgabenbetreuung.
 
 **Lernziele verknüpfen.** Unter dem Text des Eintrags stehen die Lernziele des Fachs als Baum: Lernbereich, Kompetenz, Kompetenzerwartung. Ein Klick wählt ein Lernziel, ein zweiter oder das ✕ am Kärtchen entfernt es. Je Stunde sind bis zu 12 Lernziele möglich.
 

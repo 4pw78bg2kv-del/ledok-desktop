@@ -10,6 +10,9 @@ Neue Einträge kommen zuerst unter **Unveröffentlicht** und wandern beim Releas
 ## Unveröffentlicht
 
 **Neu**
+- **Auskunft für Eltern:** Unter **Kind → Übergabe** druckt **Auskunft drucken** alle zu einem Kind gespeicherten Daten auf einer Seite, zum Beispiel wenn Eltern nach Art. 15 DSGVO fragen.
+- **Geburtstage:** Auf **Heute** zeigt die Karte **Geburtstage**, wer in den nächsten sieben Tagen Geburtstag hat. Sie erscheint, wenn in der Klassenliste Geburtsdaten eingetragen sind, und lässt sich unter **Ansicht** ausblenden.
+- **Hausaufgaben drucken:** Im **Klassenbuch** druckst du die Hausaufgaben einer Woche als Blatt für Eltern oder die Hausaufgabenbetreuung, ohne Schülernamen.
 - **Aufbewahrung:** Unter **Einstellungen → Daten & Sicherheit** siehst du, welche Daten aus früheren Schuljahren noch gespeichert sind, und löschst ein ganzes Schuljahr mit einem Klick, wenn die Aufbewahrungsfrist abgelaufen ist. Das aktuelle Schuljahr bleibt immer erhalten.
 - **Kopie prüfen:** LeDoK öffnet eine Sicherungskopie zur Probe und meldet, ob sie sich wiederherstellen lässt. An deinen Daten ändert sich dabei nichts.
 - **Zeugnisse:** Ein Assistent im **Sammelexport** führt in acht Schritten zu den Zeugnisunterlagen: Datenlage, Rückmeldungen der Fachlehrkräfte, Berichte überarbeiten (mit allen Kindern, deren Bericht noch offen ist), Bemerkungen zum Arbeits- und Sozialverhalten, Fehltage, Notenvorschläge, Druck und Sicherung. Im 2. Halbjahr erinnert **Heute** ab sechs Wochen vor dem letzten Schultag mit der Karte **Zeugnisse**.

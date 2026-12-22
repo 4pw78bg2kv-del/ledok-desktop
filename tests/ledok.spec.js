@@ -271,6 +271,42 @@ test("Aufbewahrung: früheres Schuljahr löschen und Kopie prüfen", async ({ pa
   expect(await page.evaluate(() => !!S.meta.kopieGeprueft)).toBe(true);
 });
 
+test("Auskunft, Geburtstage und Hausaufgabenblatt", async ({ page }) => {
+  await neueKlasse(page);
+  // Auskunft: alle Daten eines Kindes, nichts von anderen Kindern
+  const r = await page.evaluate(() => {
+    const k = S.kinder[0], k2 = S.kinder[1];
+    S.notizen.push({ id: "nx", k: k2.id, ts: new Date().toISOString(), kat: "Allgemein", text: "NUR-FUER-K2" });
+    S.notizen.push({ id: "ny", k: k.id, ts: new Date().toISOString(), kat: "Allgemein", text: "<b>fett</b>" });
+    const html = auskunftSeite(k);
+    return { html, n: S.eintraege.filter((e) => e.k === k.id).length };
+  });
+  expect(r.html).toContain(`Bewertungen (${r.n})`);
+  expect(r.html).not.toContain("NUR-FUER-K2");
+  expect(r.html).toContain("&lt;b&gt;fett");
+  expect(r.html).not.toMatch(/undefined|NaN/);
+  await page.evaluate(() => { UI.kind = S.kinder[0].id; UI.tab = "kind"; render(); });
+  await page.click('[data-act="printAuskunft"]');
+  await expect(page.locator("#dlg")).toContainText("Auskunft über gespeicherte Daten");
+  await page.keyboard.press("Escape");
+  // Geburtstage: heute und in drei Tagen, 29. Februar im Nicht-Schaltjahr am 28.
+  const g = await page.evaluate(() => {
+    S.kinder[0].geburt = "2019-03-05"; S.kinder[1].geburt = "2018-03-08"; S.kinder[2].geburt = "2020-02-29";
+    return [geburtstage("2027-03-05").map((x) => [x.k.id, x.d, x.alter]), geburtstage("2027-02-28").map((x) => x.d)];
+  });
+  expect(g[0][0][1]).toBe("2027-03-05");
+  expect(g[0][0][2]).toBe(8);
+  expect(g[0].map((x) => x[1])).toContain("2027-03-08");
+  expect(g[1]).toContain("2027-02-28");
+  // Hausaufgaben der Woche
+  const ha = await page.evaluate(() => {
+    S.klassenbuch.push({ id: "kbx", d: "2027-03-01", std: 1, fach: "Deutsch", thema: "", ha: "Lesebuch S. 12", n: "", lz: [] });
+    return kbHausaufgabenSeite("2027-03-01");
+  });
+  expect(ha).toContain("Lesebuch S. 12");
+  expect(ha).toContain("Montag");
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');
