@@ -202,6 +202,43 @@ test("Datenschutz-Steckbrief: ohne Schülerdaten, mit Fachlehrkräften und Schut
   expect(html).not.toMatch(/undefined|NaN/);
 });
 
+test("Zeugnis-Assistent: Schritte, offene Berichte und Karte im 2. Halbjahr", async ({ page }) => {
+  await neueKlasse(page);
+  const r = await page.evaluate(() => {
+    S.meta.schuljahr = "2026/27"; S.meta.halbjahr = 2;
+    const x = [zeugnisEnde(), zeugnisAktiv("2027-07-01"), zeugnisAktiv("2027-04-20")];
+    S.meta.halbjahr = 1; x.push(zeugnisAktiv("2027-01-20")); S.meta.halbjahr = 2; render();
+    return x;
+  });
+  expect(r).toEqual(["2027-07-30", true, false, false]);
+  await page.click('nav.tabs [data-v="export"]');
+  await page.click('[data-act="tab"][data-v="zeugnis"]');
+  await expect(page.locator(".sjstep")).toHaveCount(8);
+  await expect(page.locator(".sjstep").nth(2)).toContainText("0 von");
+  // ein Kind ohne überarbeiteten Bericht öffnet den Bericht
+  await page.locator('[data-act="goBericht"]').first().click();
+  expect(await page.evaluate(() => [UI.tab, UI.expTab])).toEqual(["kind", "bericht"]);
+  await page.evaluate(() => { UI.tab = "zeugnis"; render(); });
+  await page.locator('[data-chg="zeugnisCheck"][data-v="asv"]').check();
+  expect(await page.evaluate(() => S.meta.zeugnisCheck["2026/27-2"].asv)).toBe(true);
+  expect(await page.evaluate(() => zeugnisCard("2027-07-01"))).toContain("Berichten überarbeitet");
+});
+
+test("Erste Schritte: Karte für neue Klassen, haken sich selbst ab und lässt sich ausblenden", async ({ page }) => {
+  await neueKlasse(page, { demo: false });
+  await page.evaluate(() => { S.kinder.push({ id: "S01", vorname: "", jgst: 1, gruppe: "" }); render(); });
+  const karte = page.locator("#einstiegHeute");
+  await expect(karte).toContainText("Erste Schritte");
+  await expect(karte).toContainText("0 von 6");
+  await page.click('[data-act="jgstOk"]');
+  await expect(karte).toContainText("1 von 6");
+  await page.evaluate(() => { S.kinder[0].gruppe = "A"; render(); });
+  await expect(karte).toContainText("2 von 6");
+  await page.click('[data-act="einstiegAus"]');
+  await expect(karte).toHaveCount(0);
+  expect(await page.evaluate(() => ansichtAn("karte:einstieg"))).toBe(false);
+});
+
 test("Erfassen speichert eine Bewertung", async ({ page }) => {
   await neueKlasse(page);
   await page.click('nav.tabs [data-v="erfassen"]');

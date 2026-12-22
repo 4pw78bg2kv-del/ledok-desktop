@@ -89,6 +89,10 @@ Beim allerersten Start klickst du auf **Neue Klasse anlegen …**. Es öffnet si
 5.  **Beispielklasse** (optional): Mit dem Häkchen „Mit Beispielklasse starten“ bekommst du eine ausgedachte Klasse zum Ausprobieren. Solange sie da ist, zeigt ein gelbes Band oben „Beispielklasse – nur zum Ausprobieren“. Mit **Beispiel entfernen und eigene Klasse anlegen** löschst du sie mit einem Klick. Trag in die Beispielklasse nie echte Kinder ein.
 6.  **Starten** klicken. LeDoK verschlüsselt und öffnet sich.
 
+Danach zeigt **Heute** die Karte **Erste Schritte** mit sechs Punkten: Kinder anlegen und Jahrgangsstufen prüfen, Schulschlüssel einlesen, Stundenplan eintragen, Fokustage verteilen, erste Beobachtung erfassen und erste Sicherungskopie. LeDoK hakt jeden Punkt selbst ab, sobald er erledigt ist; bei den Jahrgangsstufen bestätigst du mit **Stimmt so**. Sind alle Punkte erledigt, verschwindet die Karte. Mit **ausblenden** blendest du sie vorher aus; unter Einstellungen → Ansicht holst du sie zurück. Mit der Beispielklasse erscheint die Karte nicht.
+
+![Die Karte „Erste Schritte“](bilder/erste-schritte.jpg){width="8.0cm"}
+
 ### Jeden Tag: Öffnen, arbeiten, beenden
 
 ![Startbildschirm](bilder/startbildschirm.jpg){width="15.0cm"}
@@ -188,6 +192,7 @@ Heute ist deine Startseite. Oben stehen, wenn nötig, der Hinweis zur Sicherung 
 **Lernstand im Blick**
 
 -   **LEG-Phase:** erscheint im 1. Halbjahr ab sieben Wochen vor den Frühjahrsferien und führt zum Assistenten für die Lernentwicklungsgespräche (siehe Sammelexport).
+-   **Zeugnisse:** erscheint im 2. Halbjahr ab sechs Wochen vor dem letzten Schultag und führt zum Zeugnis-Assistenten.
 -   **Vereinbarungen:** Vereinbarungen aus Elterngesprächen, die in den nächsten sieben Tagen fällig oder schon überfällig sind. Mit dem Kästchen hakst du sie ab.
 -   **Größte Schwierigkeiten:** Kinder, die bei aktuellen Themen mehr als 1 Punkt unter der Erwartung liegen. Zuerst stehen die vier Kinder mit dem größten Abstand, mehr anzeigen zeigt bis zu acht. Wie wird das berechnet? klappt die Erklärung auf, ebenso bei Fallender Trend.
 -   **Fallender Trend:** Kinder, deren Stand in einem Fach im Schuljahr deutlich gesunken ist.
@@ -345,6 +350,10 @@ Der **Sammelexport** erzeugt Druckseiten für alle Kinder auf einmal. Vor jedem 
 Ab sieben Wochen vor den Frühjahrsferien zeigt **Heute** im 1. Halbjahr die Karte **LEG-Phase** mit den verbleibenden Schultagen, den vergebenen Terminen und geführten Gesprächen. Sie führt ebenfalls zum Assistenten und lässt sich unter Einstellungen → Ansicht ausblenden.
 
 ![Die Karte „LEG-Phase“ auf Heute](bilder/legphase-heute.png){width="8.0cm"}
+
+**Zeugnisse (Assistent).** Mit **Assistent öffnen** bei „Zeugnisse“ führt dich LeDoK in acht Schritten zu den Zeugnisunterlagen des Halbjahres: Datenlage prüfen, Rückmeldungen der Fachlehrkräfte einlesen, **Berichte überarbeiten** (LeDoK nennt alle Kinder, deren Bericht du noch nicht überarbeitet hast; ein Klick öffnet den Bericht), Bemerkungen zum Arbeits- und Sozialverhalten drucken, Fehltage übertragen, Notenvorschläge prüfen (ab Jahrgangsstufe 2), Berichte drucken und eine Sicherungskopie anlegen. Im 2. Halbjahr zeigt **Heute** ab sechs Wochen vor dem letzten Schultag die Karte **Zeugnisse**.
+
+![Der Assistent „Zeugnisse“](bilder/zeugnis.jpg){width="15.0cm"}
 
 ### 5.7 Listen
 
